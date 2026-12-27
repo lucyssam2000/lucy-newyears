@@ -957,7 +957,7 @@
      코(1)를 중심으로, 얼굴 너비(234↔454)를 크기 단위 u로 삼고,
      고개를 기울인 만큼 같이 기울여서 그려요. 거울 화면에서도
      양쪽이 대칭이라 그대로 맞아요. */
-  var DECO_POINTS = [1, 2, 10, 17, 50, 67, 93, 103, 109, 127, 132, 152, 172, 234, 280, 288, 297, 323, 332, 338, 356, 361, 397, 454];
+  var DECO_POINTS = [1, 2, 10, 17, 50, 67, 93, 101, 103, 109, 127, 132, 152, 172, 234, 280, 288, 297, 323, 330, 332, 338, 356, 361, 397, 454];
   /* 손그림 꾸미기 그림: 색연필·수채 느낌으로 그린 꽃 머리띠·족두리·
      복주머니 머리띠·2027년 양 머리띠·도령 모자예요. 그림마다 머리 위
      기준점(10번)에 맞추고, 볼터치는 볼(50·280번)에 따로 그려요.
@@ -994,27 +994,70 @@
     var top = P[10] ? L(10) : { x: 0, y: -u * 0.72 };
     var cheekL = P[50] ? L(50) : { x: -u * 0.28, y: -u * 0.04 };
     var cheekR = P[280] ? L(280) : { x: u * 0.28, y: -u * 0.04 };
+    /* 앞광대 자리: 바깥 광대뼈(50·280)에서 앞볼(101·330) 쪽으로 들어오며
+       눈 아래 앞광대에 놓여요. 귀걸이·귀 쪽과 겹치지 않아요. */
+    function appleOf(cheek, inner, dir) {
+      if (inner) {
+        return { x: cheek.x * 0.38 + inner.x * 0.62, y: cheek.y * 0.38 + inner.y * 0.62 - u * 0.02 };
+      }
+      return { x: cheek.x - dir * u * 0.085, y: cheek.y - u * 0.045 };
+    }
+    var cA = L(234), cB = L(454);
+    var midX = (cA.x + cB.x) / 2;
+    var cheekDistL = Math.abs(cheekL.x - midX), cheekDistR = Math.abs(cheekR.x - midX);
+    var meanCheekDist = (cheekDistL + cheekDistR) / 2 || u * 0.36;
 
     c.save();
     c.translate(nose.x, nose.y);
     c.rotate(ang);
     c.lineJoin = "round"; c.lineCap = "round";
 
-    /* 볼터치: 그림 속 타원 스티커 대신, 볼에 번지는 화사한 블러로 그려요 */
+    /* 볼터치: 앞광대(눈 아래 볼 앞쪽)에 동글고 부드러운 에어브러시 느낌으로
+       고루 뿌려요. 넓고 옅은 복숭아빛 분사층 위에 딸기우유빛 핑크를 얹고,
+       가장자리는 경계 없이 투명하게 사라져요. */
     function softBlush() {
-      [cheekL, cheekR].forEach(function (p) {
-        var d = p.x >= 0 ? 1 : -1;
+      var spots = [
+        { p: appleOf(cheekL, P[101] ? L(101) : null, -1), outer: cheekL },
+        { p: appleOf(cheekR, P[330] ? L(330) : null, 1), outer: cheekR }
+      ];
+      spots.forEach(function (sp) {
+        var pt = sp.p;
+        var d = pt.x >= 0 ? 1 : -1;
+        /* 고개를 돌린 만큼 좁아 보이는 쪽은 가로로 살짝 줄여요 */
+        var sideDist = Math.abs(sp.outer.x - midX);
+        var yaw = Math.max(0.78, Math.min(1.06, sideDist / meanCheekDist));
         c.save();
-        c.translate(p.x + d * u * 0.06, p.y + u * 0.06);
-        c.rotate(d * 0.18);
-        c.scale(u * 0.165, u * 0.105);
-        var g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
-        g.addColorStop(0, "rgba(255,86,138,.60)");
-        g.addColorStop(0.45, "rgba(255,112,160,.42)");
-        g.addColorStop(0.75, "rgba(255,140,180,.18)");
-        g.addColorStop(1, "rgba(255,150,190,0)");
-        c.fillStyle = g;
+        c.translate(pt.x, pt.y);
+        c.rotate(d * 0.05);
+
+        /* 1) 넓게 퍼지는 복숭아빛 분사(옅은 안개층) */
+        c.save();
+        c.scale(u * 0.150 * yaw, u * 0.140);
+        var haze = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+        haze.addColorStop(0, "rgba(255,176,150,.10)");
+        haze.addColorStop(0.35, "rgba(255,176,150,.088)");
+        haze.addColorStop(0.62, "rgba(255,178,152,.05)");
+        haze.addColorStop(0.82, "rgba(255,180,155,.018)");
+        haze.addColorStop(1, "rgba(255,185,160,0)");
+        c.fillStyle = haze;
         c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill();
+        c.restore();
+
+        /* 2) 딸기우유빛 핑크 핵: 가운데가 넓고 부드럽게, 끝은 뾰족하지 않게 */
+        c.save();
+        c.scale(u * 0.100 * yaw, u * 0.094);
+        var core = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+        core.addColorStop(0, "rgba(246,128,146,.23)");
+        core.addColorStop(0.25, "rgba(246,128,146,.21)");
+        core.addColorStop(0.45, "rgba(246,132,150,.17)");
+        core.addColorStop(0.62, "rgba(248,140,156,.118)");
+        core.addColorStop(0.78, "rgba(250,150,164,.063)");
+        core.addColorStop(0.90, "rgba(252,160,172,.02)");
+        core.addColorStop(1, "rgba(252,168,178,0)");
+        c.fillStyle = core;
+        c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill();
+        c.restore();
+
         c.restore();
       });
     }
@@ -1076,7 +1119,7 @@
         part(0, 0, 1, 1, 0.517, 0.312, top.x, top.y - u * 0.34, 1.44, true, 0, 1.03);
       } else if (deco === "jokduri") {
         /* 족두리는 폭 쓰는 스타일이라 조금 더 내려서 써요 */
-        part(0, 0, 1, 1, 0.493, 0.542, top.x, top.y - u * 0.26, 1.284, true, 0, 1.02);
+        part(0, 0, 1, 1, 0.493, 0.542, top.x, top.y - u * 0.175, 1.284, true, 0, 1.02);
       } else if (deco === "pouchband") {
         part(0, 0, 1, 1, 0.5, 0.377, top.x, top.y - u * 0.25, 1.78, true, 0, 1.74);
       } else if (deco === "sheepband") {
@@ -1210,7 +1253,7 @@
     }
     else if (deco === "jokduri") {
       c.save();
-      c.translate(top.x, top.y - u * 0.26); c.scale(0.91, 0.85);
+      c.translate(top.x, top.y - u * 0.175); c.scale(0.91, 0.85);
       c.translate(-top.x, -(top.y + u * 0.03));
       jokduriHat(top.x, top.y + u * 0.03);
       c.restore();
@@ -1921,6 +1964,7 @@
     var offsets = {
       1: [0, 0], 2: [0, 0.08], 10: [0, -0.72], 17: [0, 0.34], 152: [0, 0.66],
       50: [-0.28, -0.04], 280: [0.28, -0.04],
+      101: [-0.27, -0.15], 330: [0.27, -0.15],
       67: [-0.32, -0.61], 297: [0.32, -0.61],
       109: [-0.19, -0.69], 338: [0.19, -0.69],
       103: [-0.4, -0.48], 332: [0.4, -0.48],
