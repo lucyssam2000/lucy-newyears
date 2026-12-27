@@ -194,8 +194,38 @@
 
   .fine { font-size: 13.5px; color: #a06a7d; font-weight: 700; line-height: 1.55; margin-top: 12px; text-align: center; }
 
-  /* ---------- 4. 저장: A4 4칸 트레이 ---------- */
-  .trayRow { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  /* ---------- 4. 저장: 1장만 저장 + A4 한 장에 4장 모으기 박스 ---------- */
+  .saveTopRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .saveTopRow .groupTitle { margin: 0; }
+  .saveOneBtn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    flex: none; white-space: nowrap;
+  }
+  .saveOneBtn .btnIcon { width: 26px; height: 26px; flex: none; }
+  .a4Box {
+    min-width: 0; padding: 4px 14px 12px;
+    background: #f3fdfa; border: 2.5px solid #a8ecdb; border-radius: 20px;
+  }
+  .a4BoxHead { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; margin-bottom: 8px; }
+  .a4BoxTitle {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: "Jua", sans-serif; font-size: 17px; line-height: 1.2; color: #087f5b;
+  }
+  .a4BoxTitle .legendIcon { width: 18px; height: 18px; flex: none; }
+  .a4Hint {
+    order: 3; flex: 1 0 100%; margin: 0;
+    font-size: 13px; font-weight: 700; line-height: 1.45; color: #4b8574; text-align: center; word-break: keep-all;
+  }
+  .a4Flow { display: flex; flex-direction: column; gap: 10px; }
+  .a4AddCol, .a4TrayCol { display: flex; flex-direction: column; min-width: 0; }
+  .a4AddCol { gap: 6px; }
+  .a4TrayCol { gap: 8px; }
+  .saveAddBtn, .saveA4Btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    width: 100%; min-width: 0; white-space: nowrap; padding: 8px 8px;
+  }
+  .saveAddBtn .btnIcon, .saveA4Btn .btnIcon { width: 26px; height: 26px; flex: none; }
+  .trayRow { display: flex; align-items: center; gap: 10px; }
   .a4Tray {
     flex: 1 1 auto; width: 100%; max-width: 252px; min-width: 0;
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
@@ -219,15 +249,9 @@
   }
   .slotDel:active { transform: scale(.92); }
   .btnClearTray {
-    flex: none; min-height: 40px; padding: 8px 12px; font-size: 14px;
+    order: 2; flex: none; margin-left: auto; min-height: 40px; padding: 8px 12px; font-size: 14px;
     background: #fff; color: #a4133c; border: 2px solid #ffc2d9; border-radius: 14px; white-space: nowrap;
   }
-  .saveBtnRow { display: grid; grid-template-columns: 1.45fr 1.12fr 0.9fr; gap: 8px; }
-  .saveBtnRow button {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    padding: 8px 6px; white-space: nowrap; min-width: 0;
-  }
-  .saveBtnRow .btnIcon { width: 26px; height: 26px; flex: none; }
   .countBadge {
     display: inline-flex; align-items: center; justify-content: center;
     min-width: 38px; height: 26px; padding: 0 7px; border-radius: 999px;
@@ -343,21 +367,30 @@
     .themeBtn .dots i { width: 12px; height: 12px; }
     .fine { margin-top: 5px; font-size: 12px; }
   }
-  /* 저장: A4 4칸 트레이 (컴퓨터) — 왼쪽 트레이, 오른쪽 버튼 두 줄 */
+  /* 저장(컴퓨터): 1장만 저장은 제목 줄 오른쪽, A4 는 담기 → 칸 → A4 저장을 한 박스에 */
   @media (min-width: 821px) {
-    #saveGroup { display: grid; grid-template-columns: 304px minmax(0, 1fr); column-gap: 10px; align-items: center; }
-    #saveGroup .groupTitle { grid-column: 1 / -1; }
-    .trayRow { margin-bottom: 0; gap: 8px; }
-    .a4Tray { max-width: 232px; padding: 5px; gap: 5px; border-radius: 13px; }
+    .saveTopRow { margin-bottom: 4px; }
+    .saveOneBtn { min-height: 36px; padding: 4px 14px; font-size: 15px; gap: 6px; border-radius: 14px; }
+    .saveOneBtn .btnIcon { width: 22px; height: 22px; }
+    .a4Box { padding: 3px 11px 7px; border-radius: 17px; }
+    .a4BoxHead { flex-wrap: nowrap; gap: 8px; margin-bottom: 3px; }
+    .a4BoxTitle { font-size: 15px; gap: 4px; }
+    .a4BoxTitle .legendIcon { width: 16px; height: 16px; }
+    .a4Hint { order: 2; flex: 0 1 auto; margin-left: auto; font-size: 11px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btnClearTray { order: 3; margin-left: 0; min-height: 24px; padding: 1px 8px; font-size: 11.5px; border-radius: 8px; line-height: 1; }
+    .a4Flow { flex-direction: row; align-items: center; gap: 7px; }
+    .a4AddCol { flex: none; }
+    .a4AddCol .saveAddBtn { width: auto; }
+    .a4TrayCol { flex: 1 1 auto; flex-direction: row; align-items: center; gap: 7px; }
+    .trayRow { flex: none; }
+    .a4Tray { flex: none; width: 204px; max-width: 204px; padding: 5px; gap: 5px; border-radius: 13px; }
     .traySlot { border-radius: 6px; }
     .traySlot .slotNum { font-size: 18px; }
     .traySlot .slotImg { border-radius: 4px; }
-    .slotDel { width: 22px; height: 22px; font-size: 15px; top: -7px; right: -7px; }
-    .btnClearTray { min-height: 32px; padding: 4px 10px; font-size: 12.5px; border-radius: 11px; }
-    .saveBtnRow { grid-template-columns: 1fr 1fr; gap: 7px; }
-    .saveBtnRow .saveAddBtn { grid-column: 1 / -1; }
-    .saveBtnRow button { min-height: 42px; font-size: 16px; padding: 6px 4px; gap: 6px; }
-    .saveBtnRow .btnIcon { width: 22px; height: 22px; }
+    .slotDel { width: 21px; height: 21px; font-size: 13px; top: -7px; right: -7px; }
+    .saveAddBtn { min-height: 42px; font-size: 16px; padding: 6px 9px; gap: 6px; }
+    .saveA4Btn { flex: 1 1 auto; min-height: 38px; font-size: 15px; padding: 5px 8px; gap: 6px; }
+    .saveAddBtn .btnIcon, .saveA4Btn .btnIcon { width: 22px; height: 22px; }
     .countBadge { height: 22px; min-width: 34px; font-size: 13px; }
   }
   /* 높이가 낮은 전자칠판에서도 한 화면에 들어가게 한 번 더 줄여요 */
@@ -381,13 +414,23 @@
     .themeBtn { min-height: 38px; padding: 3px 3px; }
     input[type="range"] { height: 22px; }
     .fine { display: none; }
-    #saveGroup { grid-template-columns: 268px minmax(0, 1fr); column-gap: 8px; }
-    .a4Tray { max-width: 204px; padding: 4px; gap: 4px; border-radius: 11px; }
+    .saveTopRow { margin-bottom: 3px; }
+    .saveOneBtn { min-height: 29px; padding: 2px 10px; font-size: 13px; }
+    .saveOneBtn .btnIcon { width: 18px; height: 18px; }
+    .a4Box { padding: 2px 9px 4px; border-radius: 15px; }
+    .a4BoxHead { margin-bottom: 1px; }
+    .a4BoxTitle { font-size: 13.5px; }
+    .a4BoxTitle .legendIcon { width: 14px; height: 14px; }
+    .a4Hint { display: none; }
+    .btnClearTray { margin-left: auto; min-height: 20px; padding: 1px 6px; font-size: 11px; border-radius: 7px; line-height: 1; }
+    .a4Flow { gap: 4px; }
+    .a4TrayCol { gap: 5px; }
+    .a4Tray { width: 146px; max-width: 146px; padding: 4px; gap: 4px; border-radius: 11px; }
     .traySlot .slotNum { font-size: 16px; }
-    .slotDel { width: 20px; height: 20px; font-size: 14px; top: -6px; right: -6px; }
-    .btnClearTray { min-height: 28px; padding: 3px 8px; font-size: 12px; border-radius: 9px; }
-    .saveBtnRow button { min-height: 38px; font-size: 14.5px; }
-    .saveBtnRow .btnIcon { width: 20px; height: 20px; }
+    .slotDel { width: 19px; height: 19px; font-size: 12px; top: -6px; right: -6px; }
+    .saveAddBtn { min-height: 34px; font-size: 14px; padding: 4px 7px; }
+    .saveA4Btn { min-height: 32px; font-size: 13.5px; padding: 4px 6px; }
+    .saveAddBtn .btnIcon, .saveA4Btn .btnIcon { width: 19px; height: 19px; }
     .countBadge { height: 20px; min-width: 31px; font-size: 12px; }
   }
 
@@ -411,15 +454,24 @@
     .previewHint { font-size: 13px; margin-top: 9px; }
     .panel { padding: 18px 16px; border-radius: 22px; }
     #countdown { font-size: 120px; }
-    .trayRow { margin-bottom: 12px; gap: 8px; }
-    .a4Tray { max-width: 280px; padding: 8px; gap: 7px; border-radius: 16px; }
+    .saveTopRow { flex-wrap: wrap; gap: 9px; margin-bottom: 12px; }
+    .saveTopRow .groupTitle { width: 100%; }
+    .saveOneBtn { width: 100%; min-height: 56px; font-size: 19px; gap: 8px; }
+    .saveOneBtn .btnIcon { width: 28px; height: 28px; }
+    .a4Box { padding: 6px 12px 12px; border-radius: 20px; }
+    .a4BoxHead { gap: 4px 8px; margin-bottom: 9px; }
+    .a4BoxTitle { font-size: 16px; }
+    .a4BoxTitle .legendIcon { width: 18px; height: 18px; }
+    .btnClearTray { min-height: 40px; padding: 6px 11px; font-size: 14px; border-radius: 12px; }
+    .a4Flow { gap: 9px; }
+    .saveAddBtn { min-height: 58px; font-size: 20px; }
+    .saveA4Btn { min-height: 54px; font-size: 19px; }
+    .saveAddBtn .btnIcon, .saveA4Btn .btnIcon { width: 27px; height: 27px; }
+    .a4TrayCol { gap: 10px; }
+    .a4Tray { max-width: 100%; padding: 8px; gap: 7px; border-radius: 16px; }
     .traySlot .slotNum { font-size: 24px; }
-    .slotDel { width: 28px; height: 28px; font-size: 18px; top: -9px; right: -9px; }
-    .btnClearTray { min-height: 44px; padding: 8px 12px; font-size: 14.5px; border-radius: 13px; }
-    .saveBtnRow { grid-template-columns: 1.08fr 1fr; gap: 9px; }
-    .saveBtnRow .saveAddBtn { grid-column: 1 / -1; min-height: 60px; font-size: 21px; }
-    .saveBtnRow .saveA4Btn, .saveBtnRow .saveOneBtn { min-height: 52px; font-size: 17px; }
-    .saveBtnRow .btnIcon { width: 26px; height: 26px; }
+    .slotDel { width: 28px; height: 28px; font-size: 17px; top: -9px; right: -9px; }
+    .a4Hint { font-size: 13px; }
     .countBadge { height: 28px; min-width: 44px; font-size: 16px; }
   }
   @media print {
@@ -584,64 +636,80 @@
         </div>
       </section>
 
-      <!-- 4. 저장: 1장 저장 + A4 4칸 트레이 -->
+      <!-- 4. 저장: 1장만 저장 + A4 한 장에 4장 모으기 박스 -->
       <section class="group" id="saveGroup">
-        <h2 class="groupTitle"><span class="num">4</span>저장하기</h2>
-        <div class="trayRow">
-          <div class="a4Tray" id="a4Tray" role="group" aria-label="A4 4칸 트레이">
-            <div class="traySlot next" data-slot="0">
-              <span class="slotNum" aria-hidden="true">1</span>
-              <img class="slotImg hidden" alt="" draggable="false">
-              <button type="button" class="slotDel hidden" data-del="0" aria-label="1번 칸 빼기" title="빼기">×</button>
+        <div class="saveTopRow">
+          <h2 class="groupTitle"><span class="num">4</span>저장하기</h2>
+          <button type="button" class="btnSoft saveOneBtn" id="saveBtn" aria-label="카드 1장만 저장" title="지금 카드 1장만 PNG로 저장">
+            <svg class="btnIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5.5" y="2.2" width="13" height="19.6" rx="2.8"/>
+              <circle cx="12" cy="8.6" r="2.3"/>
+              <path d="M8.2 15.2c1.2-1.6 2.5-2.4 3.8-2.4s2.6.8 3.8 2.4"/>
+              <path d="M9 18.3h6"/>
+            </svg>
+            <span>1장만 저장</span>
+          </button>
+        </div>
+
+        <div class="a4Box" id="a4Box">
+          <div class="a4BoxHead">
+            <div class="a4BoxTitle">
+              <svg class="legendIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="2.5" width="18" height="19" rx="3"/>
+                <path d="M12 2.5v19M3 12h18"/>
+              </svg>
+              <span>A4 한 장에 4장 모으기</span>
             </div>
-            <div class="traySlot" data-slot="1">
-              <span class="slotNum" aria-hidden="true">2</span>
-              <img class="slotImg hidden" alt="" draggable="false">
-              <button type="button" class="slotDel hidden" data-del="1" aria-label="2번 칸 빼기" title="빼기">×</button>
+            <p class="a4Hint">사진 그대로, 이름·프레임만 바꿔 4번 담으면 돼요</p>
+            <button type="button" class="btnClearTray hidden" id="trayClearBtn" aria-label="담긴 카드 모두 비우기">비우기</button>
+          </div>
+          <div class="a4Flow">
+            <div class="a4AddCol">
+              <button type="button" class="btnPink saveAddBtn" id="addTrayBtn" aria-label="현재 카드를 칸에 채우기" title="지금 카드를 4칸 한 칸에 담기">
+                <svg class="btnIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="2.5" width="10.5" height="16.5" rx="2.8"/>
+                  <circle cx="17.4" cy="16.8" r="4.6"/>
+                  <path d="M17.4 14.5v4.6M15.1 16.8h4.6"/>
+                </svg>
+                <span>+ 칸에 채우기</span>
+                <span class="countBadge" id="trayCount">0/4</span>
+              </button>
             </div>
-            <div class="traySlot" data-slot="2">
-              <span class="slotNum" aria-hidden="true">3</span>
-              <img class="slotImg hidden" alt="" draggable="false">
-              <button type="button" class="slotDel hidden" data-del="2" aria-label="3번 칸 빼기" title="빼기">×</button>
-            </div>
-            <div class="traySlot" data-slot="3">
-              <span class="slotNum" aria-hidden="true">4</span>
-              <img class="slotImg hidden" alt="" draggable="false">
-              <button type="button" class="slotDel hidden" data-del="3" aria-label="4번 칸 빼기" title="빼기">×</button>
+            <div class="a4TrayCol">
+              <div class="trayRow">
+                <div class="a4Tray" id="a4Tray" role="group" aria-label="A4 4칸 트레이">
+                  <div class="traySlot next" data-slot="0">
+                    <span class="slotNum" aria-hidden="true">1</span>
+                    <img class="slotImg hidden" alt="" draggable="false">
+                    <button type="button" class="slotDel hidden" data-del="0" aria-label="1번 칸 빼기" title="빼기">×</button>
+                  </div>
+                  <div class="traySlot" data-slot="1">
+                    <span class="slotNum" aria-hidden="true">2</span>
+                    <img class="slotImg hidden" alt="" draggable="false">
+                    <button type="button" class="slotDel hidden" data-del="1" aria-label="2번 칸 빼기" title="빼기">×</button>
+                  </div>
+                  <div class="traySlot" data-slot="2">
+                    <span class="slotNum" aria-hidden="true">3</span>
+                    <img class="slotImg hidden" alt="" draggable="false">
+                    <button type="button" class="slotDel hidden" data-del="2" aria-label="3번 칸 빼기" title="빼기">×</button>
+                  </div>
+                  <div class="traySlot" data-slot="3">
+                    <span class="slotNum" aria-hidden="true">4</span>
+                    <img class="slotImg hidden" alt="" draggable="false">
+                    <button type="button" class="slotDel hidden" data-del="3" aria-label="4번 칸 빼기" title="빼기">×</button>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btnMint saveA4Btn" id="saveA4Btn" aria-label="A4 한 장으로 저장" title="담긴 카드를 A4 한 장(2×2)으로 저장" disabled>
+                <svg class="btnIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="2" width="18" height="12.5" rx="2.5"/>
+                  <path d="M12 2v12.5M3 8.25h18"/>
+                  <path d="M12 14.5v6.5M9 18l3 3 3-3"/>
+                </svg>
+                <span>A4 한 장으로 저장</span>
+              </button>
             </div>
           </div>
-          <button type="button" class="btnClearTray hidden" id="trayClearBtn" aria-label="A4 칸 비우기">비우기</button>
-        </div>
-        <div class="saveBtnRow">
-          <button type="button" class="btnPink saveAddBtn" id="addTrayBtn" aria-label="현재 카드를 A4 칸에 담기" title="지금 카드를 A4 4칸 트레이에 담기">
-            <svg class="btnIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="2.5" width="18" height="19" rx="2.5"/>
-              <rect x="6" y="5.5" width="5" height="6" rx="1"/>
-              <rect x="13" y="5.5" width="5" height="6" rx="1"/>
-              <rect x="6" y="12.5" width="5" height="6" rx="1"/>
-              <path d="M15.5 12.5v6M12.5 15.5h6"/>
-            </svg>
-            <span>A4 칸에 담기</span>
-            <span class="countBadge" id="trayCount">0/4</span>
-          </button>
-          <button type="button" class="btnMint saveA4Btn" id="saveA4Btn" aria-label="A4 4칸 한 장으로 저장" title="A4 한 장(2×2)으로 저장" disabled>
-            <svg class="btnIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="2.5" width="18" height="19" rx="2.5"/>
-              <rect x="6" y="5.5" width="5" height="6" rx="1"/>
-              <rect x="13" y="5.5" width="5" height="6" rx="1"/>
-              <rect x="6" y="12.5" width="5" height="6" rx="1"/>
-              <rect x="13" y="12.5" width="5" height="6" rx="1"/>
-            </svg>
-            <span>A4 4칸 저장</span>
-          </button>
-          <button type="button" class="btnSoft saveOneBtn" id="saveBtn" aria-label="카드 1장만 저장" title="카드 1장만 PNG로 저장">
-            <svg class="btnIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
-              <circle cx="12" cy="9" r="2.2"/>
-              <path d="M8.6 17c1-1.6 2.2-2.4 3.4-2.4s2.4.8 3.4 2.4"/>
-            </svg>
-            <span>1장 저장</span>
-          </button>
         </div>
       </section>
     </div>
@@ -3079,7 +3147,7 @@
     else { confRaf = null; confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height); }
   }
 
-  /* ---------- 저장: 1장 저장 + A4 4칸 트레이 ---------- */
+  /* ---------- 저장: 1장만 저장 + A4 한 장에 4장 모으기(칸 채우기·트레이·A4 저장) ---------- */
   var A4_W = 2480, A4_H = 3508;              // A4 세로 300dpi
   var A4_CARD_W = 1148, A4_CARD_H = 1722;    // 1240×1860 비율 그대로 (2:3)
   var A4_GAP = 16;                           // 카드 사이 여백 (자르기 선 자리)
@@ -3185,7 +3253,7 @@
 
   trayClearBtn.addEventListener("click", function () {
     if (filledCount() === 0) return;
-    if (!window.confirm("A4 칸에 담긴 카드를 모두 비울까요?")) return;
+    if (!window.confirm("칸에 담긴 카드를 모두 비울까요?")) return;
     a4Slots = [null, null, null, null];
     renderTray();
   });
