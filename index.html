@@ -1030,9 +1030,10 @@
 
     /* 달랑귀걸이: 귀 위치(234·454번)에 정확히 달고, 금빛 체인에
        진주와 큰 분홍 보석이 반짝이며 살랑살랑 흔들려요.
-       도령 모자에는 달지 않아요. */
+       꽃 머리띠와 족두리에만 달고, 남자어린이들도 고를 수 있게
+       도령 모자·푸딩 양머리(양 머리띠)·복주머니 머리띠에는 달지 않아요. */
     function earrings() {
-      if (deco === "doryeong" || deco === "none") return;
+      if (deco !== "flowerband" && deco !== "jokduri") return;
       var now = (window.performance && performance.now) ? performance.now() : 0;
       var ears = [
         P[234] ? L(234) : { x: top.x - u * 0.5, y: top.y + u * 0.62 },
@@ -1040,10 +1041,11 @@
       ];
       ears.forEach(function (ear, idx) {
         var dir = ear.x >= top.x ? 1 : -1;
-        /* 족두리는 옆이 귀를 덮어서, 귀걸이를 모자 가장자리 바깥으로 빼요 */
-        var out = deco === "jokduri" ? u * 0.1 : u * 0.04;
         c.save();
-        c.translate(ear.x + dir * out, ear.y + u * 0.05);
+        /* 어느 꾸미기든 같은 자리예요. 귀 위치에서 얼굴 쪽으로 살짝
+           안으로 붙이고, 약간 아래로 내려 귓불에 달린 것처럼 보여요.
+           바깥으로 빼면 귀에서 떨어져 보여요. */
+        c.translate(ear.x - dir * u * 0.02, ear.y + u * 0.16);
         c.rotate(Math.sin(now / 430 + idx * 2.1) * 0.07);
         c.shadowColor = "rgba(96,52,66,.25)";
         c.shadowBlur = u * 0.015;
@@ -1148,11 +1150,12 @@
       } else if (deco === "pouchband") {
         part(0, 0, 1, 1, 0.5, 0.377, top.x, top.y - u * 0.25, 1.78, true, 0, 1.74);
       } else if (deco === "sheepband") {
-        /* 2027년 양 머리띠: 끝부분을 지워 양털·뿔·귀가 머리 위에 얹혀요 */
+        /* 2027년 양 머리띠(푸딩 양머리): 끝부분을 지워 양털·뿔·귀가 머리 위에 얹혀요. 귀걸이는 없어요. */
         part(0, 0, 1, 1, 0.5, 0.408, top.x, top.y - u * 0.16, 1.86, true, 0, 1.25);
       } else if (deco === "doryeong") {
-        /* 도령 모자: 검은 복건에 금 장식과 작은 술, 귀걸이는 없어요 */
-        part(0, 0, 1, 1, 0.5, 0.594, top.x, top.y - u * 0.04, 1.52, true);
+        /* 도령 모자: 검은 복건에 금 장식과 작은 술, 귀걸이는 없어요.
+           아이 머리에선 더 커 보여서 조금 작게 얹어요. */
+        part(0, 0, 1, 1, 0.5, 0.594, top.x, top.y - u * 0.04, 1.36, true);
       }
       earrings();
       sparkles({ x: top.x, y: top.y - u * 0.08 }, u);
@@ -1298,7 +1301,12 @@
       c.restore();
     }
     else if (deco === "doryeong") {
+      /* 그림과 같은 크기로 조금 작게 얹어요 */
+      c.save();
+      c.translate(top.x, top.y - u * 0.04); c.scale(0.9, 0.9);
+      c.translate(-top.x, -(top.y + u * 0.02));
       doryeongHat(top.x, top.y + u * 0.02);
+      c.restore();
     }
     earrings();
     sparkles({ x: top.x, y: top.y - u * 0.08 }, u);
