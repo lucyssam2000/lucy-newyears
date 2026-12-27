@@ -1028,97 +1028,6 @@
       });
     }
 
-    /* 달랑귀걸이: 귀 위치(234·454번)에 정확히 달고, 금빛 체인에
-       진주와 큰 분홍 보석이 반짝이며 살랑살랑 흔들려요.
-       꽃 머리띠와 족두리에만 달고, 남자어린이들도 고를 수 있게
-       도령 모자·푸딩 양머리(양 머리띠)·복주머니 머리띠에는 달지 않아요. */
-    function earrings() {
-      if (deco !== "flowerband" && deco !== "jokduri") return;
-      var now = (window.performance && performance.now) ? performance.now() : 0;
-      var ears = [
-        P[234] ? L(234) : { x: top.x - u * 0.5, y: top.y + u * 0.62 },
-        P[454] ? L(454) : { x: top.x + u * 0.5, y: top.y + u * 0.62 }
-      ];
-      ears.forEach(function (ear, idx) {
-        var dir = ear.x >= top.x ? 1 : -1;
-        c.save();
-        /* 어느 꾸미기든 같은 자리예요. 귀 위치에서 얼굴 쪽으로 살짝
-           안으로 붙이고, 약간 아래로 내려 귓불에 달린 것처럼 보여요.
-           바깥으로 빼면 귀에서 떨어져 보여요. */
-        c.translate(ear.x - dir * u * 0.02, ear.y + u * 0.16);
-        c.rotate(Math.sin(now / 430 + idx * 2.1) * 0.07);
-        c.shadowColor = "rgba(96,52,66,.25)";
-        c.shadowBlur = u * 0.015;
-        c.shadowOffsetY = u * 0.008;
-        /* 금빛 체인: 작은 고리와 크리스털이 번갈아 반짝여요 */
-        c.strokeStyle = "#d99a16"; c.lineWidth = u * 0.014;
-        c.beginPath(); c.moveTo(0, u * 0.02); c.lineTo(0, u * 0.17); c.stroke();
-        [0.055, 0.1, 0.145].forEach(function (dy, i) {
-          var tw = 0.55 + 0.45 * Math.sin(now / 210 + i * 1.9 + idx * 3);
-          c.save();
-          c.globalAlpha = 0.65 + 0.35 * tw;
-          c.fillStyle = i === 1 ? "#ffffff" : "#ffd43b";
-          c.beginPath(); c.arc(0, u * dy, u * (0.02 + 0.008 * tw), 0, Math.PI * 2); c.fill();
-          c.restore();
-        });
-        /* 진주 */
-        var pg = c.createRadialGradient(-u * 0.012, u * 0.185, u * 0.004, 0, u * 0.2, u * 0.038);
-        pg.addColorStop(0, "#ffffff"); pg.addColorStop(0.6, "#ffe3ec"); pg.addColorStop(1, "#f3a8c0");
-        c.fillStyle = pg;
-        c.beginPath(); c.arc(0, u * 0.2, u * 0.036, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = "rgba(217,154,22,.65)"; c.lineWidth = u * 0.008; c.stroke();
-        /* 큰 물방울 보석 */
-        var gy = u * 0.335, gw = u * 0.085, gh = u * 0.125;
-        var gg = c.createLinearGradient(-gw, gy - gh, gw, gy + gh);
-        gg.addColorStop(0, "#ffc2d9"); gg.addColorStop(0.35, "#ff6b9d");
-        gg.addColorStop(0.75, "#e53888"); gg.addColorStop(1, "#c2255c");
-        c.fillStyle = gg;
-        c.beginPath();
-        c.moveTo(0, gy - gh);
-        c.bezierCurveTo(gw, gy - gh * 0.25, gw * 0.92, gy + gh * 0.55, 0, gy + gh);
-        c.bezierCurveTo(-gw * 0.92, gy + gh * 0.55, -gw, gy - gh * 0.25, 0, gy - gh);
-        c.closePath(); c.fill();
-        c.strokeStyle = "#e8a812"; c.lineWidth = u * 0.016; c.stroke();
-        /* 보석 속 빛줄기 */
-        c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = u * 0.012;
-        c.beginPath(); c.moveTo(0, gy - gh * 0.82); c.lineTo(-gw * 0.45, gy + gh * 0.3); c.stroke();
-        c.beginPath(); c.moveTo(0, gy - gh * 0.82); c.lineTo(gw * 0.45, gy + gh * 0.3); c.stroke();
-        c.fillStyle = "rgba(255,255,255,.9)";
-        c.beginPath(); c.ellipse(-gw * 0.34, gy - gh * 0.18, gw * 0.2, gh * 0.3, -0.35, 0, Math.PI * 2); c.fill();
-        /* 보석 위 금 캡 */
-        c.fillStyle = "#f5b921";
-        c.beginPath(); c.arc(0, gy - gh - u * 0.008, u * 0.026, 0, Math.PI * 2); c.fill();
-        /* 귀에 붙는 금 스터드와 분홍 보석 */
-        var sg = c.createRadialGradient(-u * 0.014, -u * 0.014, u * 0.004, 0, 0, u * 0.045);
-        sg.addColorStop(0, "#fff3bf"); sg.addColorStop(0.55, "#ffd43b"); sg.addColorStop(1, "#e09f00");
-        c.fillStyle = sg;
-        c.beginPath(); c.arc(0, 0, u * 0.045, 0, Math.PI * 2); c.fill();
-        c.fillStyle = "#f43f7f";
-        c.beginPath(); c.arc(0, 0, u * 0.024, 0, Math.PI * 2); c.fill();
-        c.fillStyle = "rgba(255,255,255,.95)";
-        c.beginPath(); c.arc(-u * 0.009, -u * 0.01, u * 0.008, 0, Math.PI * 2); c.fill();
-        /* 귀걸이 둘레 반짝이 */
-        [[dir * 0.1, 0.12, 0.05], [-dir * 0.09, 0.3, 0.062], [dir * 0.11, 0.42, 0.045]].forEach(function (sp, i) {
-          var tw2 = 0.5 + 0.5 * Math.sin(now / 190 + i * 2.2 + idx * 1.4);
-          var s = u * sp[2] * (0.6 + 0.7 * tw2);
-          var x = sp[0] * u, y = sp[1] * u;
-          c.save();
-          c.globalAlpha = 0.35 + 0.65 * tw2;
-          c.shadowColor = "rgba(255,183,3,.95)"; c.shadowBlur = u * 0.03 * tw2;
-          c.fillStyle = i === 1 ? "#ffffff" : "#ffd43b";
-          c.beginPath();
-          c.moveTo(x, y - s);
-          c.quadraticCurveTo(x, y, x + s, y);
-          c.quadraticCurveTo(x, y, x, y + s);
-          c.quadraticCurveTo(x, y, x - s, y);
-          c.quadraticCurveTo(x, y, x, y - s);
-          c.fill();
-          c.restore();
-        });
-        c.restore();
-      });
-    }
-
     var decoImg = DECO_IMGS[deco];
     if (decoImg && decoImg.complete && decoImg.naturalWidth) {
       /* 그림에서 조각을 잘라, 조각 속 기준점(fx·fy)이 목표 자리(tx·ty)에
@@ -1150,14 +1059,13 @@
       } else if (deco === "pouchband") {
         part(0, 0, 1, 1, 0.5, 0.377, top.x, top.y - u * 0.25, 1.78, true, 0, 1.74);
       } else if (deco === "sheepband") {
-        /* 2027년 양 머리띠(푸딩 양머리): 끝부분을 지워 양털·뿔·귀가 머리 위에 얹혀요. 귀걸이는 없어요. */
+        /* 2027년 양 머리띠(푸딩 양머리): 끝부분을 지워 양털·뿔·귀가 머리 위에 얹혀요. */
         part(0, 0, 1, 1, 0.5, 0.408, top.x, top.y - u * 0.16, 1.86, true, 0, 1.25);
       } else if (deco === "doryeong") {
-        /* 도령 모자: 검은 복건에 금 장식과 작은 술, 귀걸이는 없어요.
+        /* 도령 모자: 검은 복건에 금 장식과 작은 술이 있어요.
            아이 머리에선 더 커 보여서 조금 작게 얹어요. */
         part(0, 0, 1, 1, 0.5, 0.594, top.x, top.y - u * 0.04, 1.36, true);
       }
-      earrings();
       sparkles({ x: top.x, y: top.y - u * 0.08 }, u);
       c.restore();
       return;
@@ -1308,7 +1216,6 @@
       doryeongHat(top.x, top.y + u * 0.02);
       c.restore();
     }
-    earrings();
     sparkles({ x: top.x, y: top.y - u * 0.08 }, u);
     c.restore();
   }
