@@ -587,13 +587,13 @@
      ph: 사진이 없을 때 사진 창 안 미리보기 색,
      txt: 이름·새해 문구·날짜 글자 스타일(테마별 대비가 높은 색). */
   var THEMES = [
-    { id: "pouch", label: "복주머니 까치", btnText: "#FFFFFF", bg1: "#2E63FF", bg2: "#1433A6",
-      accent: "#FF4757", accent2: "#FFC93C", deep: "#12236E", pill: "#FF4757",
-      palette: ["#2B5CF0", "#FF4757", "#FFC93C", "#FFFFFF", "#FF8FA3"],
-      ph: { c1: "#4473FF", c2: "#2A52E0", c3: "#1734A2", cloud: "#FFFFFF", hill: "#10278A", text: "#FFFFFF", sub: "#E3EBFF" },
-      txt: { name: "#FFFFFF", nameOutline: { color: "#FF3B4E", w: 13 }, nameShadow: { color: "#07144A", dy: 10 },
-        msg: "#FFE14D", msgOutline: "#0C2478", msgOutlineW: 10,
-        pillFill: "#FFFFFF", pillStroke: "#FFC93C", date: "#1737A8", pillShadow: "rgba(4,14,60,.45)" } },
+    { id: "pouch", label: "복주머니 까치", btnText: "#064A5E", bg1: "#8BE8F6", bg2: "#48CAE4",
+      accent: "#FF4757", accent2: "#FFC93C", deep: "#0B6E85", pill: "#FF4757",
+      palette: ["#56CFE1", "#FF4757", "#FFC93C", "#FFFFFF", "#FF8FA3"],
+      ph: { c1: "#A9EFFA", c2: "#72DDF0", c3: "#48CAE4", cloud: "#FFFFFF", hill: "#25A9C4", text: "#064A5E", sub: "#085A70" },
+      txt: { name: "#064A5E", nameOutline: { color: "#FFFFFF", w: 13 }, nameShadow: { color: "rgba(4,88,110,.35)", dy: 8 },
+        msg: "#FFE14D", msgOutline: "#064A5E", msgOutlineW: 10,
+        pillFill: "#FFFFFF", pillStroke: "#FFC93C", date: "#064A5E", pillShadow: "rgba(4,80,100,.30)" } },
     { id: "sheep", label: "2027 붉은 양", bg1: "#FFEB6B", bg2: "#FFC93C",
       accent: "#FF5D73", accent2: "#4FD3C4", deep: "#B3203A", pill: "#E0314B",
       palette: ["#FFD93B", "#FF5D73", "#4FD3C4", "#FFFFFF", "#FF9A3C"],
@@ -1090,26 +1090,26 @@
     }
   }
 
-  /* ---------- 테마 1: 복주머니 까치 (로열 블루 × 코랄 레드 × 골드) ---------- */
+  /* ---------- 테마 1: 복주머니 까치 (티파니 스카이블루 × 코랄 레드 × 골드) ---------- */
   function frPaintPouch(c) {
-    c.fillStyle = frLG(c, 0, 0, 0, H, [[0, "#336BFF"], [0.42, "#1F49D6"], [1, "#122C90"]]);
+    c.fillStyle = frLG(c, 0, 0, 0, H, [[0, "#9BEEF9"], [0.42, "#63D9ED"], [1, "#42C8E1"]]);
     c.fillRect(0, 0, W, H);
-    c.fillStyle = frRG(c, W / 2, 140, 30, 640, [[0, "rgba(120,165,255,.52)"], [1, "rgba(120,165,255,0)"]]);
+    c.fillStyle = frRG(c, W / 2, 140, 30, 640, [[0, "rgba(255,255,255,.60)"], [1, "rgba(255,255,255,0)"]]);
     c.fillRect(0, 0, W, 680);
-    c.fillStyle = "rgba(255,255,255,.09)";
+    c.fillStyle = "rgba(255,255,255,.28)";
     for (var gy = 30; gy < H; gy += 46) {
       for (var gx = 23 + ((gy / 46 | 0) % 2) * 23; gx < W; gx += 46) {
         c.beginPath(); c.arc(gx, gy, 4.5, 0, Math.PI * 2); c.fill();
       }
     }
-    /* 아래 띠: 짙은 파랑 물결 언덕 */
-    c.fillStyle = "#0D2276";
+    /* 아래 띠: 짙은 티파니 청록 물결 언덕 */
+    c.fillStyle = "#1FA5C2";
     c.beginPath();
     c.moveTo(0, H); c.lineTo(0, 1806);
     c.quadraticCurveTo(310, 1768, 620, 1800);
     c.quadraticCurveTo(930, 1832, W, 1800);
     c.lineTo(W, H); c.closePath(); c.fill();
-    c.fillStyle = "#0A1B62";
+    c.fillStyle = "#178CA8";
     c.beginPath();
     c.moveTo(0, H); c.lineTo(0, 1838);
     c.quadraticCurveTo(360, 1814, 700, 1840);
@@ -1117,14 +1117,14 @@
     c.lineTo(W, H); c.closePath(); c.fill();
 
     /* 위 띠: 소나무 가지 + 까치 두 마리 */
-    c.strokeStyle = "#12246B"; c.lineCap = "round"; c.lineJoin = "round";
+    c.strokeStyle = "#0B5C74"; c.lineCap = "round"; c.lineJoin = "round";
     c.lineWidth = 30; c.beginPath(); c.moveTo(-20, 92); c.quadraticCurveTo(150, 96, 290, 150); c.stroke();
     c.lineWidth = 18; c.beginPath(); c.moveTo(280, 148); c.quadraticCurveTo(360, 168, 452, 156); c.stroke();
-    c.strokeStyle = "#3F5FE0"; c.lineWidth = 7; c.beginPath(); c.moveTo(0, 82); c.quadraticCurveTo(140, 86, 268, 136); c.stroke();
-    c.strokeStyle = "#12246B";
+    c.strokeStyle = "#8CEBF7"; c.lineWidth = 7; c.beginPath(); c.moveTo(0, 82); c.quadraticCurveTo(140, 86, 268, 136); c.stroke();
+    c.strokeStyle = "#0B5C74";
     c.lineWidth = 30; c.beginPath(); c.moveTo(W + 20, 86); c.quadraticCurveTo(W - 150, 92, W - 290, 148); c.stroke();
     c.lineWidth = 18; c.beginPath(); c.moveTo(W - 280, 146); c.quadraticCurveTo(W - 360, 166, W - 452, 152); c.stroke();
-    c.strokeStyle = "#3F5FE0"; c.lineWidth = 7; c.beginPath(); c.moveTo(W, 76); c.quadraticCurveTo(W - 140, 82, W - 268, 134); c.stroke();
+    c.strokeStyle = "#8CEBF7"; c.lineWidth = 7; c.beginPath(); c.moveTo(W, 76); c.quadraticCurveTo(W - 140, 82, W - 268, 134); c.stroke();
     /* 솔잎 */
     frPineSpray(c, 36, 80, 74, -0.62, "#12A594", "#3BD9C4");
     frPineSpray(c, 128, 90, 68, -0.42, "#12A594", "#3BD9C4");
