@@ -142,6 +142,7 @@
   .decoBtn[aria-pressed="true"] { border-color: #f43f7f; background: #fff0f6; color: #c2255c; box-shadow: 0 0 0 3px #ffd6e7; }
   #decoMsg { margin-top: 9px; font-size: 14px; font-weight: 700; line-height: 1.5; color: #a06a7d; }
   #decoMsg.error { color: #c92a2a; }
+  #decoMsg:empty { display: none; }
   .btnSmallText { font-size: 16px; padding-left: 8px; padding-right: 8px; }
   .btnFull { width: 100%; }
   /* 카메라가 켜지면 카드 위에서 바로 찍을 수 있게요. (폰에서 아래 버튼까지
@@ -159,6 +160,7 @@
 
   .camMsg { margin-top: 12px; font-size: 15px; font-weight: 700; line-height: 1.55; color: #8a5a6d; }
   .camMsg.error { color: #c92a2a; background: #fff5f5; border: 2px solid #ffc9c9; border-radius: 14px; padding: 12px 14px; }
+  .camMsg:empty { display: none; }
   .toggleRow { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; background: #fffafd; border: 2px solid #ffe0ec; border-radius: 16px; padding: 12px 16px; }
   .toggleRow .tText { font-weight: 900; font-size: 16px; }
   .toggleRow .tSub { font-size: 13.5px; color: #a06a7d; font-weight: 700; margin-top: 2px; line-height: 1.45; }
@@ -563,7 +565,7 @@
         <div class="row2">
           <div>
             <label class="fieldLabel" for="nameInput">이름</label>
-            <input type="text" id="nameInput" placeholder="예) 김민준" maxlength="12" autocomplete="off">
+            <input type="text" id="nameInput" placeholder="예) 부모님께" maxlength="12" autocomplete="off">
           </div>
           <div>
             <label class="fieldLabel" for="dateInput">날짜</label>
@@ -657,7 +659,7 @@
             <button type="button" class="decoBtn" data-earring="crystal" aria-pressed="false"><img class="decoThumb earringThumb" alt=""><span class="decoLabel">핑크 크리스탈</span></button>
             <button type="button" class="decoBtn" data-earring="norigae" aria-pressed="false"><img class="decoThumb earringThumb" alt=""><span class="decoLabel">자개 노리개</span></button>
           </div>
-          <p id="decoMsg">머리띠와 귀걸이를 따로따로 골라요. 카메라를 켜기 전에 골라도 돼요!</p>
+          <p id="decoMsg"></p>
         </div>
 
         <div class="zoomRow hidden" id="zoomRow">
@@ -665,7 +667,7 @@
           <input type="range" id="zoomRange" min="100" max="260" value="100" aria-label="사진 크기 조절">
         </div>
 
-        <p class="camMsg" id="camMsg">카메라를 켜면 카드 안에 바로 보여요. 친구들과 함께 찍어 보세요!</p>
+        <p class="camMsg" id="camMsg"></p>
       </section>
 
       <!-- 3. 프레임 -->
@@ -788,6 +790,7 @@
   frameImg.src = FRAME_SRC;
 
   var nameInput = document.getElementById("nameInput");
+  var DEFAULT_NAME = "부모님께";   /* 이름을 비워 두면 카드에 이 이름이 들어가요 */
   var dateInput = document.getElementById("dateInput");
   var msgSelect = document.getElementById("msgSelect");
   var camMsg = document.getElementById("camMsg");
@@ -1234,7 +1237,7 @@
   /* 이름·새해 문구·날짜: 사진 틀(끝 1246)과 아래 구름·소나무(1530~) 사이의 종이 자리에
      세 줄이 숨 쉴 틈을 두고 놓여요. (이름 1262~1358 · 문구 1388~1432 · 날짜 띠 1454~1518) */
   function drawTexts(c) {
-    var name = nameInput.value.trim();
+    var name = nameInput.value.trim() || DEFAULT_NAME;
     var nameY = FRAME_TOP + 68;     /* 1318 */
     var msgY = FRAME_TOP + 164;     /* 1414 */
     var pillTop = FRAME_TOP + 204;  /* 1454 */
@@ -1249,12 +1252,6 @@
       var nw = c.measureText(name).width;
       namePlum(c, W / 2 - nw / 2 - 70, nameY - 5, 27, -0.25);
       namePlum(c, W / 2 + nw / 2 + 70, nameY - 5, 27, 0.25);
-    } else {
-      c.font = "72px Jua, 'Noto Sans KR', sans-serif";
-      c.save();
-      c.globalAlpha = 0.45; c.fillStyle = theme.deep;
-      c.fillText("이름을 써 주세요", W / 2, nameY);
-      c.restore();
     }
     fitFont(c, msgSelect.value, "", 54, W - 380);
     c.fillStyle = theme.pill;
@@ -2130,7 +2127,7 @@
   var decoMsg = document.getElementById("decoMsg");
   var faceDecoCanvas = document.getElementById("faceDeco");
   var faceDecoCtx = faceDecoCanvas.getContext("2d");
-  var DECO_HINT = "머리띠와 귀걸이를 따로따로 골라요. 카메라를 켜기 전에 골라도 돼요!";
+  var DECO_HINT = "";   /* 안내 문구 없이 비워 둬요. 얼굴 인식 오류·상태 메시지만 보여요 */
 
   function setDecoMsg(text, isError) {
     decoMsg.textContent = text;
@@ -2555,9 +2552,6 @@
     setCamMsg(phoneMode ? (phoneMsg || desktopMsg) : desktopMsg, true);
   }
   applyPrimary();
-  if (phoneMode && primaryMode === "live") {
-    setCamMsg("‘카메라 켜기’를 누르면 이 앱 안에서 바로 카메라가 켜져요. 카드 안에 모습이 보여요!", false);
-  }
 
   function stopStream() {
     camAttempt++;
@@ -2896,7 +2890,7 @@
     return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
   }
   function fileName() {
-    var name = nameInput.value.trim().replace(/[\\/:*?"<>|]/g, "") || "새해";
+    var name = nameInput.value.trim().replace(/[\\/:*?"<>|]/g, "") || DEFAULT_NAME;
     var d = (dateInput.value || "").replace(/-/g, "");
     return "새해포토카드_" + name + (d ? "_" + d : "") + "_" + timeStamp() + ".png";
   }
