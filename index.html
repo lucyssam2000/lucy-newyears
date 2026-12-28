@@ -101,8 +101,6 @@
   .btnPink { background: linear-gradient(180deg, #ff87ab, #f43f7f); color: #fff; box-shadow: 0 6px 0 #c2255c; }
   .btnPink:active { box-shadow: 0 2px 0 #c2255c; }
   .btnSoft { background: #fff0f6; color: #c2255c; border: 2.5px solid #ffc2d9; }
-  .btnMint { background: linear-gradient(180deg, #63e6be, #20c997); color: #fff; box-shadow: 0 6px 0 #0ca678; }
-  .btnMint:active { box-shadow: 0 2px 0 #0ca678; }
   .btnBig { width: 100%; font-size: 23px; min-height: 68px; font-family: "Jua", sans-serif; letter-spacing: .5px; }
   .hidden { display: none !important; }
   /* 라이브 카메라는 카드 사진 자리에 그대로 겹쳐 보여줘요.
@@ -188,122 +186,16 @@
 
   .fine { font-size: 13.5px; color: #a06a7d; font-weight: 700; line-height: 1.55; margin-top: 12px; text-align: center; }
 
-  /* ---------- 4. 저장: 1장만 저장(작은 보조) + A4 4칸 모으기 (① 담기 → ② 칸 → ③ A4 저장) ---------- */
-  .saveTopRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-  .saveTopRow .groupTitle { margin: 0; }
-  .saveOneBtn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    flex: none; white-space: nowrap;
-    min-height: 40px; padding: 4px 12px; font-size: 14px; font-weight: 700;
-    background: #fff; color: #a06a7d; border: 2px solid #ffd6e7; border-radius: 12px;
-    box-shadow: none;
-  }
-  .saveOneBtn .btnIcon { width: 20px; height: 20px; flex: none; }
-  .a4Box {
-    min-width: 0; padding: 6px 14px 12px;
-    background: #fff8f1; border: 3px solid #ffc999; border-radius: 20px;
-  }
-  .a4BoxHead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 8px; }
-  .a4BoxTitle {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-family: "Jua", sans-serif; font-size: 18px; line-height: 1.2; color: #d9480f;
-  }
-  .a4BoxTitle .legendIcon { width: 18px; height: 18px; flex: none; }
-  .a4Hint {
-    order: 4; flex: 1 0 100%; margin: 0;
-    font-size: 13px; font-weight: 700; line-height: 1.45; color: #9a6a4a; text-align: center; word-break: keep-all;
-  }
-  .a4Flow { display: flex; flex-direction: column; gap: 10px; }
-  .a4AddCol { display: flex; min-width: 0; }
-  .a4TrayCol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .stepChip {
-    display: inline-flex; align-items: center; justify-content: center; flex: none;
-    width: 24px; height: 24px; border-radius: 50%;
-    font-family: "Jua", sans-serif; font-size: 15px; line-height: 1; font-weight: 900;
-    background: #fff; pointer-events: none;
-  }
-  .saveAddBtn {
+  /* ---------- 4. 저장: 사진 저장하기 · 처음으로 (큼직한 두 버튼) ---------- */
+  .saveActions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .saveBigBtn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; min-width: 0; white-space: nowrap; padding: 10px 16px;
-    background: linear-gradient(180deg, #ff9f43, #ff7a1a); color: #fff;
-    font-family: "Jua", sans-serif; font-size: 22px; font-weight: 900; letter-spacing: .2px;
-    border-radius: 18px; box-shadow: 0 6px 0 #d9480f;
+    width: 100%; min-width: 0; white-space: nowrap;
+    min-height: 68px; padding: 12px 14px; border-radius: 20px;
+    font-family: "Jua", sans-serif; font-size: 23px; font-weight: 900; letter-spacing: .2px;
   }
-  .saveAddBtn .stepChip { color: #d9480f; }
-  .saveAddBtn:active { box-shadow: 0 2px 0 #d9480f; }
-  .saveAddBtn:disabled {
-    opacity: 1; cursor: default; transform: none;
-    background: linear-gradient(180deg, #51cf9e, #12b886); box-shadow: 0 6px 0 #087f5b;
-  }
-  .saveAddBtn:disabled .stepChip { display: none; }
-  .saveAddBtn.photoReady { animation: addGlow 1.1s ease-in-out infinite; }
-  @keyframes addGlow {
-    0%, 100% { box-shadow: 0 6px 0 #d9480f; }
-    50% { box-shadow: 0 6px 0 #d9480f, 0 0 0 6px #ffe3c2; }
-  }
-  .trayRow { display: flex; align-items: center; gap: 8px; }
-  .trayChip { background: #ff7a1a; color: #fff; width: 22px; height: 22px; font-size: 14px; }
-  .a4Tray {
-    flex: 1 1 auto; width: 100%; max-width: 280px; min-width: 0;
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
-    background: #fff; border: 2.5px dashed #ffb37a; border-radius: 16px; padding: 7px;
-  }
-  .traySlot {
-    position: relative; width: 100%; aspect-ratio: 1240 / 1860; border-radius: 10px;
-    border: 2.5px dashed #ffb37a; background: #fff3e6;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    cursor: pointer; user-select: none; -webkit-user-select: none;
-  }
-  .traySlot.next { border-color: #ff7a1a; background: #ffe9d1; box-shadow: 0 0 0 3px #ffd8b0; }
-  .traySlot.filled { border: 2.5px solid #ffd6a8; background: #fff; cursor: default; box-shadow: none; }
-  .traySlot .slotPlus { font-family: "Jua", sans-serif; font-size: 22px; line-height: .9; color: #ff7a1a; pointer-events: none; }
-  .traySlot .slotNum { font-family: "Jua", sans-serif; font-size: 20px; line-height: 1; color: #e8590c; pointer-events: none; }
-  .traySlot.filled .slotPlus, .traySlot.filled .slotNum { display: none; }
-  .a4Tray.photoReady .traySlot.next { animation: slotPulse 1.1s ease-in-out infinite; }
-  @keyframes slotPulse {
-    0%, 100% { box-shadow: 0 0 0 3px #ffd8b0; }
-    50% { box-shadow: 0 0 0 6px #ffc078; }
-  }
-  .traySlot .slotImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 7px; display: block; }
-  .slotDel {
-    position: absolute; top: -8px; right: -8px; z-index: 2;
-    width: 26px; height: 26px; min-height: 0; padding: 0; border-radius: 50%;
-    background: #fff; color: #c2255c; border: 2px solid #ff87ab;
-    font-size: 17px; font-weight: 900; line-height: 1; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 6px rgba(214,51,108,.28);
-  }
-  .slotDel:active { transform: scale(.92); }
-  .btnClearTray {
-    order: 3; flex: none; margin-left: auto; min-height: 40px; padding: 8px 12px; font-size: 14px;
-    background: #fff; color: #a4133c; border: 2px solid #ffc2d9; border-radius: 14px; white-space: nowrap;
-  }
-  .countBadge {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 40px; height: 28px; padding: 0 8px; border-radius: 999px;
-    background: #ff7a1a; color: #fff; font-size: 15px; font-weight: 900;
-    font-variant-numeric: tabular-nums; line-height: 1;
-  }
-  .saveA4Btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; min-width: 0; white-space: nowrap; padding: 10px 14px;
-    font-family: "Jua", sans-serif; font-size: 20px; font-weight: 900;
-    background: linear-gradient(180deg, #40d9a6, #0fb37c); color: #fff;
-    border-radius: 18px; box-shadow: 0 6px 0 #087f5b;
-  }
-  .saveA4Btn .stepChip { color: #0b7a58; }
-  .saveA4Btn:active { box-shadow: 0 2px 0 #087f5b; }
-  .saveA4Btn:disabled { opacity: .4; }
-  .saveA4Btn.full { background: linear-gradient(180deg, #2fe08f, #0ca678); animation: a4Glow 1.1s ease-in-out infinite; }
-  @keyframes a4Glow {
-    0%, 100% { box-shadow: 0 6px 0 #087f5b; }
-    50% { box-shadow: 0 6px 0 #087f5b, 0 0 0 6px #b2f2e5; }
-  }
-  .saveA4Btn.busy { pointer-events: none; }
-  .saveA4Btn.busy .stepChip { animation: iconSpin 1.1s linear infinite; }
-  @keyframes iconSpin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) {
-    .saveA4Btn.full, .saveA4Btn.busy .stepChip, .saveAddBtn.photoReady, .a4Tray.photoReady .traySlot.next { animation: none; }
-  }
+  .btnSoft.saveBigBtn { box-shadow: 0 6px 0 #ffd6e7; }
+  .btnSoft.saveBigBtn:active { box-shadow: 0 2px 0 #ffd6e7; }
 
   /* 컴퓨터·전자칠판: 제목부터 카드 끝까지 한 화면에 다 보여요.
      카드는 화면 높이에 맞춰 줄어들고, 옆 옵션만 그 안에서 스크롤돼요. */
@@ -402,42 +294,27 @@
     .themeBtn .dots i { width: 12px; height: 12px; }
     .fine { margin-top: 5px; font-size: 12px; }
   }
-  /* 저장(컴퓨터): 1장만 저장은 작은 보조 버튼, A4 는 ① 담기 → ② 칸 → ③ A4 저장 */
+  /* 저장(컴퓨터): 사진 저장하기·처음으로 두 버튼을 나란히, 패널은 내용 높이에 맞춰요 */
   @media (min-width: 821px) {
     .wrap { max-width: 1240px; }
-    .saveTopRow { margin-bottom: 4px; }
-    .saveOneBtn { min-height: 30px; padding: 2px 10px; font-size: 12.5px; gap: 4px; border-radius: 10px; }
-    .saveOneBtn .btnIcon { width: 16px; height: 16px; }
-    .a4Box { padding: 4px 12px 9px; border-radius: 17px; }
-    .a4BoxHead { flex-wrap: nowrap; gap: 8px; margin-bottom: 4px; }
-    .a4BoxTitle { font-size: 16px; gap: 4px; }
-    .a4BoxTitle .legendIcon { width: 16px; height: 16px; }
-    .a4Hint { order: 4; flex: 0 1 auto; margin-left: auto; font-size: 11.5px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .btnClearTray { order: 3; margin-left: 0; min-height: 24px; padding: 1px 8px; font-size: 11.5px; border-radius: 8px; line-height: 1; }
-    .a4Flow { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .a4AddCol { flex: none; }
-    .a4TrayCol { flex: 1 1 auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .trayRow { flex: none; }
-    .a4Tray { flex: none; width: 192px; max-width: 192px; padding: 5px; gap: 5px; border-radius: 13px; }
-    .traySlot { border-radius: 7px; }
-    .traySlot .slotPlus { font-size: 17px; }
-    .traySlot .slotNum { font-size: 16px; }
-    .traySlot .slotImg { border-radius: 5px; }
-    .slotDel { width: 21px; height: 21px; font-size: 13px; top: -7px; right: -7px; }
-    .stepChip { width: 22px; height: 22px; font-size: 14px; }
-    .trayChip { width: 20px; height: 20px; font-size: 12.5px; }
-    .saveAddBtn { width: auto; min-height: 56px; font-size: 20px; padding: 6px 14px; gap: 7px; border-radius: 16px; }
-    .saveA4Btn { flex: 1 1 190px; min-height: 48px; font-size: 17px; padding: 6px 10px; gap: 7px; border-radius: 16px; }
-    .countBadge { height: 24px; min-width: 40px; font-size: 13.5px; padding: 0 8px; }
+    .panel { align-self: start; }
+    .saveActions { gap: 10px; }
+    .saveBigBtn { min-height: 58px; font-size: 20px; padding: 8px 12px; gap: 7px; border-radius: 16px; }
+  }
+  /* 큰 화면: 오른쪽 패널 높이가 왼쪽 포토카드와 균형을 이루도록 여유를 둬요 */
+  @media (min-width: 821px) and (min-height: 821px) {
+    .panel { padding: 12px 16px 14px; }
+    .group { padding: 8px 0; }
+    .groupTitle { margin-bottom: 7px; }
   }
   /* 높이가 낮은 전자칠판에서도 한 화면에 들어가게 한 번 더 줄여요 */
   @media (min-width: 821px) and (max-height: 820px) {
     .wrap { padding-top: 6px; padding-bottom: 6px; }
     header { margin-bottom: 4px; }
     h1 { font-size: 29px; }
-    .panel { padding: 6px 14px; }
-    .group { padding: 1px 0; }
-    .groupTitle { font-size: 16px; margin-bottom: 2px; }
+    .panel { padding: 10px 14px; }
+    .group { padding: 5px 0; }
+    .groupTitle { font-size: 16px; margin-bottom: 5px; }
     .groupTitle .num { width: 22px; height: 22px; font-size: 13px; }
     label.fieldLabel { font-size: 12.5px; margin-bottom: 2px; }
     input[type="text"], input[type="date"], select { min-height: 36px; font-size: 14.5px; padding: 5px 10px; }
@@ -451,30 +328,11 @@
     .themeBtn { min-height: 36px; padding: 3px 3px; }
     input[type="range"] { height: 22px; }
     .fine { display: none; }
-    .saveTopRow { margin-bottom: 2px; }
-    .saveOneBtn { min-height: 24px; padding: 1px 8px; font-size: 11.5px; }
-    .saveOneBtn .btnIcon { width: 14px; height: 14px; }
-    .a4Box { padding: 2px 9px 3px; border-radius: 15px; }
-    .a4BoxHead { margin-bottom: 1px; }
-    .a4BoxTitle { font-size: 14px; }
-    .a4BoxTitle .legendIcon { width: 14px; height: 14px; }
-    .a4Hint { display: none; }
-    .btnClearTray { order: 3; margin-left: auto; min-height: 20px; padding: 1px 6px; font-size: 11px; border-radius: 7px; line-height: 1; }
-    .a4Flow { gap: 5px; }
     .mt { margin-top: 4px; }
     .toggleGrid { margin-top: 5px; }
     .zoomRow { margin-top: 2px; }
     .camMsg { margin-top: 2px; }
-    .a4TrayCol { gap: 5px; }
-    .a4Tray { width: 164px; max-width: 164px; padding: 4px; gap: 4px; border-radius: 11px; }
-    .traySlot .slotPlus { font-size: 15px; }
-    .traySlot .slotNum { font-size: 14px; }
-    .slotDel { width: 19px; height: 19px; font-size: 12px; top: -6px; right: -6px; }
-    .stepChip { width: 19px; height: 19px; font-size: 12.5px; }
-    .trayChip { width: 18px; height: 18px; font-size: 11.5px; }
-    .saveAddBtn { min-height: 48px; font-size: 18px; padding: 4px 10px; gap: 5px; }
-    .saveA4Btn { flex: 1 1 170px; min-height: 42px; font-size: 15.5px; padding: 4px 8px; gap: 5px; }
-    .countBadge { height: 20px; min-width: 34px; font-size: 12px; padding: 0 6px; }
+    .saveBigBtn { min-height: 48px; font-size: 18px; padding: 5px 10px; gap: 5px; border-radius: 14px; }
   }
 
   /* 폰 첫 화면: 제목 한 줄, 단계 버튼 2×2, 카드 미리보기까지 한눈에 */
@@ -497,27 +355,8 @@
     .previewHint { font-size: 13px; margin-top: 9px; }
     .panel { padding: 18px 16px; border-radius: 22px; }
     #countdown { font-size: 120px; }
-    .saveTopRow { flex-wrap: nowrap; gap: 8px; margin-bottom: 12px; }
-    .saveTopRow .groupTitle { width: auto; }
-    .saveOneBtn { width: auto; margin-left: auto; min-height: 38px; font-size: 14px; gap: 5px; padding: 4px 10px; }
-    .saveOneBtn .btnIcon { width: 18px; height: 18px; }
-    .a4Box { padding: 8px 12px 14px; border-radius: 20px; }
-    .a4BoxHead { gap: 4px 6px; margin-bottom: 10px; }
-    .a4BoxTitle { font-size: 15.5px; gap: 4px; }
-    .a4BoxTitle .legendIcon { width: 16px; height: 16px; }
-    .btnClearTray { min-height: 34px; padding: 4px 9px; font-size: 13px; border-radius: 10px; }
-    .a4Flow { gap: 10px; }
-    .a4TrayCol { gap: 10px; }
-    .saveAddBtn { min-height: 64px; font-size: 23px; padding: 10px 14px; }
-    .saveA4Btn { min-height: 58px; font-size: 21px; }
-    .stepChip { width: 26px; height: 26px; font-size: 16px; }
-    .trayChip { width: 24px; height: 24px; font-size: 15px; }
-    .a4Tray { max-width: 100%; padding: 8px; gap: 7px; border-radius: 16px; }
-    .traySlot .slotPlus { font-size: 22px; }
-    .traySlot .slotNum { font-size: 22px; }
-    .slotDel { width: 28px; height: 28px; font-size: 17px; top: -9px; right: -9px; }
-    .a4Hint { font-size: 13px; }
-    .countBadge { height: 28px; min-width: 44px; font-size: 15px; }
+    .saveActions { gap: 9px; }
+    .saveBigBtn { min-height: 62px; font-size: 18px; padding: 8px 6px; border-radius: 18px; gap: 5px; letter-spacing: 0; }
   }
   @media print {
     @page { size: A4 portrait; margin: 6mm; }
@@ -676,77 +515,12 @@
         <div class="themes" id="themes"></div>
       </section>
 
-      <!-- 4. 저장: 1장만 저장(작은 보조) + A4 4칸 모으기 (① 담기 → ② 칸 → ③ A4 저장) -->
+      <!-- 4. 저장: 사진 저장하기 · 처음으로 -->
       <section class="group" id="saveGroup">
-        <div class="saveTopRow">
-          <h2 class="groupTitle"><span class="num">4</span>저장하기</h2>
-          <button type="button" class="btnSoft saveOneBtn" id="saveBtn" aria-label="카드 1장만 저장" title="지금 카드 1장만 PNG로 저장">
-            <svg class="btnIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5.5" y="2.2" width="13" height="19.6" rx="2.8"/>
-              <circle cx="12" cy="8.6" r="2.3"/>
-              <path d="M8.2 15.2c1.2-1.6 2.5-2.4 3.8-2.4s2.6.8 3.8 2.4"/>
-              <path d="M9 18.3h6"/>
-            </svg>
-            <span>1장만 저장</span>
-          </button>
-        </div>
-
-        <div class="a4Box" id="a4Box">
-          <div class="a4BoxHead">
-            <div class="a4BoxTitle">
-              <svg class="legendIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="2.5" width="18" height="19" rx="3"/>
-                <path d="M12 2.5v19M3 12h18"/>
-              </svg>
-              <span>A4 한 장에 4장 모으기</span>
-            </div>
-            <span class="countBadge" id="trayCount">0/4</span>
-            <p class="a4Hint">사진 그대로, 이름만 바꿔 4번 담으면 돼요</p>
-            <button type="button" class="btnClearTray hidden" id="trayClearBtn" aria-label="담긴 카드 모두 비우기">비우기</button>
-          </div>
-          <div class="a4Flow">
-            <div class="a4AddCol">
-              <button type="button" class="btnPink saveAddBtn" id="addTrayBtn" aria-label="지금 사진을 다음 칸에 담기" title="지금 사진을 4칸 한 칸에 담기">
-                <span class="stepChip" aria-hidden="true">1</span>
-                <span id="addTrayLabel">📸 1번 사진 담기</span>
-              </button>
-            </div>
-            <div class="a4TrayCol">
-              <div class="trayRow">
-                <span class="stepChip trayChip" aria-hidden="true">2</span>
-                <div class="a4Tray" id="a4Tray" role="group" aria-label="A4 4칸 트레이">
-                  <div class="traySlot next" data-slot="0" role="button" tabindex="0" aria-label="1번 칸에 담기">
-                    <span class="slotPlus" aria-hidden="true">+</span>
-                    <span class="slotNum" aria-hidden="true">1</span>
-                    <img class="slotImg hidden" alt="" draggable="false">
-                    <button type="button" class="slotDel hidden" data-del="0" aria-label="1번 칸 빼기" title="빼기">×</button>
-                  </div>
-                  <div class="traySlot" data-slot="1" role="button" tabindex="0" aria-label="2번 칸에 담기">
-                    <span class="slotPlus" aria-hidden="true">+</span>
-                    <span class="slotNum" aria-hidden="true">2</span>
-                    <img class="slotImg hidden" alt="" draggable="false">
-                    <button type="button" class="slotDel hidden" data-del="1" aria-label="2번 칸 빼기" title="빼기">×</button>
-                  </div>
-                  <div class="traySlot" data-slot="2" role="button" tabindex="0" aria-label="3번 칸에 담기">
-                    <span class="slotPlus" aria-hidden="true">+</span>
-                    <span class="slotNum" aria-hidden="true">3</span>
-                    <img class="slotImg hidden" alt="" draggable="false">
-                    <button type="button" class="slotDel hidden" data-del="2" aria-label="3번 칸 빼기" title="빼기">×</button>
-                  </div>
-                  <div class="traySlot" data-slot="3" role="button" tabindex="0" aria-label="4번 칸에 담기">
-                    <span class="slotPlus" aria-hidden="true">+</span>
-                    <span class="slotNum" aria-hidden="true">4</span>
-                    <img class="slotImg hidden" alt="" draggable="false">
-                    <button type="button" class="slotDel hidden" data-del="3" aria-label="4번 칸 빼기" title="빼기">×</button>
-                  </div>
-                </div>
-              </div>
-              <button type="button" class="btnMint saveA4Btn" id="saveA4Btn" aria-label="A4 한 장으로 저장" title="담긴 카드를 A4 한 장(2×2)으로 저장" disabled>
-                <span class="stepChip" aria-hidden="true">3</span>
-                <span id="saveA4Label">🖨️ A4 저장하기</span>
-              </button>
-            </div>
-          </div>
+        <h2 class="groupTitle"><span class="num">4</span>저장하기</h2>
+        <div class="saveActions">
+          <button type="button" class="btnPink saveBigBtn" id="saveBtn" aria-label="사진 저장하기" title="지금 카드를 사진(PNG)으로 저장">💾 사진 저장하기</button>
+          <button type="button" class="btnSoft saveBigBtn" id="newPhotoBtn" aria-label="처음으로" title="이름·꾸미기를 비우고 처음 화면으로">🔄 처음으로</button>
         </div>
       </section>
     </div>
@@ -2116,7 +1890,6 @@
     photoFacesManual = !!(manual && photoFaces.length);
     hasPhoto = true;
     redraw();
-    renderTray();   /* 사진이 들어오면 '📸 N번 사진 담기' 버튼과 다음 빈 칸이 반짝여요 */
     if (!photoFaces.length && anyDeco()) detectStillPhoto();
   }
 
@@ -2684,7 +2457,7 @@
     startCamera();
   });
   document.getElementById("retakeBtn").addEventListener("click", function () {
-    /* 다시 찍기 = 다음 친구 차례: 4칸 트레이·이름·꾸미기까지 한 번에 싹 초기화 */
+    /* 다시 찍기 = 다음 친구 차례: 이름·꾸미기까지 한 번에 싹 초기화 */
     resetForNextStudent();
     var retakeMsg = primaryMode === "native"
       ? "카메라 앱으로 새 친구를 찍어 주세요."
@@ -2694,6 +2467,18 @@
       openNativeCamera();
     } else {
       startCamera(camSelect.value || undefined);
+    }
+  });
+  document.getElementById("newPhotoBtn").addEventListener("click", function () {
+    /* 처음으로 = 다음 친구 차례: 이름·꾸미기·테마·사진을 싹 비우고 처음 화면으로 돌아가요. */
+    stopStream();
+    resetForNextStudent();
+    showState("start");
+    setCamMsg("", false);
+    var shell = document.querySelector(".cardShell");
+    if (shell && shell.scrollIntoView) {
+      try { shell.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      catch (e) { shell.scrollIntoView(); }
     }
   });
   document.getElementById("camOffBtn").addEventListener("click", function () {
@@ -2810,7 +2595,7 @@
     var img = new Image();
     img.onload = function () {
       stopStream();
-      /* 새 사진을 고르면 다음 친구 차례예요: 트레이·이름·꾸미기 싹 초기화 */
+      /* 새 사진을 고르면 다음 친구 차례예요: 이름·꾸미기 싹 초기화 */
       resetForNextStudent();
       showState("done");
       setPhoto(img);
@@ -2865,156 +2650,25 @@
     else { confRaf = null; confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height); }
   }
 
-  /* ---------- 저장: 1장만 저장 + A4 한 장에 4장 모으기(칸 채우기·트레이·A4 저장) ---------- */
-  var A4_W = 2480, A4_H = 3508;              // A4 세로 300dpi
-  var A4_CARD_W = 1148, A4_CARD_H = 1722;    // 1240×1860 비율 그대로 (2:3)
-  var A4_GAP = 16;                           // 카드 사이 여백 (자르기 선 자리)
-  var A4_SLOTS = 4;
-  var a4Slots = [null, null, null, null];    // 담는 순간의 카드 (캔버스 복사본 + 미리보기)
-  var trayEl = document.getElementById("a4Tray");
-  var traySlotEls = Array.prototype.slice.call(trayEl.querySelectorAll(".traySlot"));
-  var trayCountEl = document.getElementById("trayCount");
-  var addTrayBtn = document.getElementById("addTrayBtn");
-  var addTrayLabel = document.getElementById("addTrayLabel");
-  var saveA4Btn = document.getElementById("saveA4Btn");
-  var saveA4Label = document.getElementById("saveA4Label");
-  var trayClearBtn = document.getElementById("trayClearBtn");
-
+  /* ---------- 저장: 카드 1장 PNG로 저장 ---------- */
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
   function timeStamp() {
     var d = new Date();
     return pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
-  }
-  function todayStamp() {
-    var d = new Date();
-    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
   }
   function fileName() {
     var name = nameInput.value.trim().replace(/[\\/:*?"<>|]/g, "") || DEFAULT_NAME;
     var d = (dateInput.value || "").replace(/-/g, "");
     return "새해포토카드_" + name + (d ? "_" + d : "") + "_" + timeStamp() + ".png";
   }
-  function a4FileName(count) {
-    return "새해포토카드_A4_" + count + "장_" + todayStamp() + "_" + timeStamp() + ".png";
-  }
 
-  function filledCount() {
-    var n = 0;
-    for (var i = 0; i < A4_SLOTS; i++) if (a4Slots[i]) n++;
-    return n;
-  }
-  function nextEmptySlot() {
-    for (var i = 0; i < A4_SLOTS; i++) if (!a4Slots[i]) return i;
-    return -1;
-  }
-  function renderTray() {
-    var count = filledCount();
-    var next = nextEmptySlot();
-    traySlotEls.forEach(function (slot, i) {
-      var snap = a4Slots[i];
-      var img = slot.querySelector(".slotImg");
-      var del = slot.querySelector(".slotDel");
-      var num = slot.querySelector(".slotNum");
-      slot.classList.toggle("filled", !!snap);
-      slot.classList.toggle("next", i === next);
-      slot.setAttribute("aria-label", snap ? (i + 1) + "번 칸 (찬 칸)" : (i + 1) + "번 칸에 담기");
-      if (snap) {
-        img.src = snap.thumb;
-        img.classList.remove("hidden");
-        del.classList.remove("hidden");
-        num.classList.add("hidden");
-      } else {
-        img.removeAttribute("src");
-        img.classList.add("hidden");
-        del.classList.add("hidden");
-        num.classList.remove("hidden");
-      }
-    });
-    trayCountEl.textContent = count + "/" + A4_SLOTS;
-
-    /* ① 담기 버튼: 다음에 채울 칸 번호를 크게 보여 줘요 */
-    var full = count >= A4_SLOTS;
-    addTrayBtn.disabled = full;
-    addTrayBtn.classList.toggle("full", full);
-    if (addTrayLabel) addTrayLabel.textContent = full ? "✅ 4장 다 담았어요!" : "📸 " + (next + 1) + "번 사진 담기";
-
-    /* ③ A4 저장 버튼: 담긴 장수를 보여 주고, 4장이 다 차면 활짝 강조해요 */
-    saveA4Btn.disabled = count === 0;
-    saveA4Btn.classList.toggle("full", count === A4_SLOTS);
-    if (saveA4Label) saveA4Label.textContent = count === 0 ? "🖨️ A4 저장하기" : "🖨️ A4 저장하기 (" + count + "장)";
-    trayClearBtn.classList.toggle("hidden", count === 0);
-
-    /* 사진을 찍은 뒤에는 ① 담기 버튼과 다음 빈 칸이 살짝 반짝여요 */
-    var ready = hasPhoto && !full;
-    addTrayBtn.classList.toggle("photoReady", ready);
-    trayEl.classList.toggle("photoReady", ready);
-  }
-
-  /* 지금 카드(사진·얼굴 꾸미기·프레임·글씨)를 그대로 찍어 둬요. */
-  function snapshotCard() {
-    drawCard(true);
-    var snap = document.createElement("canvas");
-    snap.width = W; snap.height = H;
-    snap.getContext("2d").drawImage(canvas, 0, 0);
-    var tc = document.createElement("canvas");
-    tc.width = 240; tc.height = 360;
-    var tctx = tc.getContext("2d");
-    tctx.imageSmoothingEnabled = true;
-    tctx.imageSmoothingQuality = "high";
-    tctx.drawImage(snap, 0, 0, 240, 360);
-    var thumb = tc.toDataURL("image/webp", 0.86);
-    return { canvas: snap, thumb: thumb };
-  }
-
-  function addCurrentToTray() {
-    var idx = nextEmptySlot();
-    if (idx < 0) return;
-    if (stream && !capture()) return;   /* 라이브 카메라면 그 순간을 찰칵 */
-    if (!photoImg) {                     /* 사진이 아직 없으면 빈 카드를 담지 않아요 */
-      setCamMsg("먼저 사진을 찍거나 올려 주세요!", false);
-      return;
-    }
-    a4Slots[idx] = snapshotCard();
-    renderTray();
-    burstConfetti(40);
-  }
-  addTrayBtn.addEventListener("click", addCurrentToTray);
-
-  trayEl.addEventListener("click", function (e) {
-    var btn = e.target && e.target.closest ? e.target.closest(".slotDel") : null;
-    if (btn) {
-      var i = Number(btn.getAttribute("data-del"));
-      if (!(i >= 0 && i < A4_SLOTS) || !a4Slots[i]) return;
-      a4Slots[i] = null;
-      renderTray();
-      return;
-    }
-    /* 빈 칸을 직접 눌러도 지금 사진이 쏙 들어가요 */
-    var slot = e.target && e.target.closest ? e.target.closest(".traySlot") : null;
-    if (!slot) return;
-    var si = Number(slot.getAttribute("data-slot"));
-    if (si >= 0 && si < A4_SLOTS && !a4Slots[si]) addCurrentToTray();
-  });
-  trayEl.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    var slot = e.target && e.target.closest ? e.target.closest(".traySlot") : null;
-    if (!slot) return;
-    var si = Number(slot.getAttribute("data-slot"));
-    if (si >= 0 && si < A4_SLOTS && !a4Slots[si]) { e.preventDefault(); addCurrentToTray(); }
-  });
-
-  /* ---------- 다음 친구를 위해 싹 초기화 (다시 찍기·새 사진 고르기) ----------
-     한 번 누르면 4칸 트레이와 이름 칸, 프레임·얼굴 꾸미기, 이전 사진까지
+  /* ---------- 다음 친구를 위해 싹 초기화 (다시 찍기·다른 사진 올리기·처음으로) ----------
+     한 번 누르면 이름 칸, 프레임·얼굴 꾸미기, 이전 사진까지
      모두 처음 상태로 돌아가요. (날짜와 새해 문구는 그대로 둬요) */
   function resetForNextStudent() {
-    /* 1) 4칸 트레이 일괄 비우기 */
-    a4Slots = [null, null, null, null];
-    saveA4Btn.classList.remove("busy");
-    saveA4Btn.removeAttribute("aria-busy");
-    trayEl.removeAttribute("aria-busy");
-    /* 2) 이름 칸 비우기 (오늘 날짜·새해 문구는 유지) */
+    /* 1) 이름 칸 비우기 (오늘 날짜·새해 문구는 유지) */
     nameInput.value = "";
-    /* 3) 프레임(테마)·얼굴 꾸미기 초기화 */
+    /* 2) 프레임(테마)·얼굴 꾸미기 초기화 */
     theme = THEMES[0];
     if (themesEl) {
       themesEl.querySelectorAll(".themeBtn").forEach(function (el, i) {
@@ -3032,82 +2686,15 @@
     faceDecoCanvas.classList.add("hidden");
     decoFoundShown = null; liveSmooth = null; decoFallbackLive = false;
     if (typeof setDecoMsg === "function") setDecoMsg(DECO_HINT);
-    /* 4) 사진·확대 상태 초기화 */
+    /* 3) 사진·확대 상태 초기화 */
     photoSource = null; photoImg = null; photoFaces = []; photoFacesManual = false;
     stillDetecting = null;
     photoZoom = 1; photoOX = 0; photoOY = 0;
     zoomRange.value = 100;
     zoomRow.classList.add("hidden");
     hasPhoto = false;
-    renderTray();
     redraw();
   }
-
-  trayClearBtn.addEventListener("click", function () {
-    if (filledCount() === 0) return;
-    if (!window.confirm("칸에 담긴 카드를 모두 비울까요?")) return;
-    a4Slots = [null, null, null, null];
-    renderTray();
-  });
-
-  /* A4 세로 2480×3508 흰 종이에 2×2로 꽉 차게 담아요.
-     카드 1148×1722 × 2 + 가운데 16 = 2312×3460 (위아래 24, 양옆 84) */
-  function renderA4Sheet() {
-    var sheet = document.createElement("canvas");
-    sheet.width = A4_W; sheet.height = A4_H;
-    var c = sheet.getContext("2d");
-    c.fillStyle = "#ffffff";
-    c.fillRect(0, 0, A4_W, A4_H);
-    var totalW = A4_CARD_W * 2 + A4_GAP;
-    var totalH = A4_CARD_H * 2 + A4_GAP;
-    var x0 = Math.round((A4_W - totalW) / 2);
-    var y0 = Math.round((A4_H - totalH) / 2);
-    c.imageSmoothingEnabled = true;
-    c.imageSmoothingQuality = "high";
-    for (var i = 0; i < A4_SLOTS; i++) {
-      var snap = a4Slots[i];
-      if (!snap) continue;
-      var col = i % 2, row = Math.floor(i / 2);
-      var x = x0 + col * (A4_CARD_W + A4_GAP);
-      var y = y0 + row * (A4_CARD_H + A4_GAP);
-      c.drawImage(snap.canvas, 0, 0, W, H, x, y, A4_CARD_W, A4_CARD_H);
-      /* 자르기 안내선: 얇은 점선 */
-      c.save();
-      c.lineWidth = 2;
-      c.strokeStyle = "rgba(120, 80, 95, 0.38)";
-      c.setLineDash([12, 10]);
-      c.strokeRect(x + 1, y + 1, A4_CARD_W - 2, A4_CARD_H - 2);
-      c.restore();
-    }
-    return sheet;
-  }
-
-  saveA4Btn.addEventListener("click", function () {
-    if (saveA4Btn.classList.contains("busy")) return;
-    var count = filledCount();
-    if (!count) return;
-    saveA4Btn.classList.add("busy");
-    saveA4Btn.setAttribute("aria-busy", "true");
-    saveA4Btn.disabled = true;
-    trayEl.setAttribute("aria-busy", "true");
-    setTimeout(function () {
-      var sheet = renderA4Sheet();
-      sheet.toBlob(function (blob) {
-        if (blob) {
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url; a.download = a4FileName(count);
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 8000);
-          burstConfetti(90);
-        }
-        saveA4Btn.classList.remove("busy");
-        saveA4Btn.removeAttribute("aria-busy");
-        trayEl.removeAttribute("aria-busy");
-        renderTray();
-      }, "image/png");
-    }, 30);
-  });
 
   document.getElementById("saveBtn").addEventListener("click", function () {
     if (stream && !capture()) return;
@@ -3122,8 +2709,6 @@
       burstConfetti(70);
     }, "image/png");
   });
-
-  renderTray();
 
   /* ---------- 처음 그리기 (글씨체 로드 후 다시) ---------- */
   drawCard(false);
