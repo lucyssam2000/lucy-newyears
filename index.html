@@ -201,8 +201,14 @@
      카드는 화면 높이에 맞춰 줄어들고, 옆 옵션만 그 안에서 스크롤돼요. */
   @media (min-width: 821px) {
     html, body { height: 100%; }
-    body { height: 100dvh; overflow: hidden; }
-    .wrap { height: 100dvh; display: flex; flex-direction: column; padding: 12px 18px 14px; }
+    /* 제목·카드·패널 묶음을 화면 세로 가운데에 둬요.
+       body를 flex로 두고 .wrap에 margin:auto를 주면 화면이 커서 여유가 있을 때는 위아래 여백이 같아지고,
+       세로가 낮은 노트북(1366×768 등)에서는 위쪽이 잘리지 않게 위 여백이 0으로 줄어들어요. */
+    body { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+    .wrap {
+      width: 100%; max-width: 1240px; height: auto; margin: auto;
+      display: flex; flex-direction: column; padding: 12px 18px 14px;
+    }
     header {
       flex: none; display: flex; align-items: center; justify-content: center;
       gap: 8px 16px; flex-wrap: wrap; margin-bottom: 10px;
@@ -211,9 +217,15 @@
     .sub { margin: 0; font-size: 15px; white-space: nowrap; }
     .steps { margin: 0; flex-wrap: nowrap; }
     .step { font-size: 13.5px; padding: 6px 12px; white-space: nowrap; }
+    /* --stage-h: 카드+안내문 높이. '카드 최대 높이(667.5px)+안내문(26px)=693.5px'과
+       '화면 높이에서 헤더·여백(58px)을 뺀 값' 중 작은 쪽이라, 큰 화면에서는 카드가 더 커지지 않고
+       낮은 화면에서는 카드가 비율을 지키며 줄어들어요. */
     .layout {
-      flex: 1; min-height: 0; align-items: stretch; gap: 20px;
-      grid-template-columns: clamp(260px, calc((100dvh - 140px) * var(--ar)), 445px) minmax(360px, 1fr);
+      --hint-space: 26px;
+      --stage-h: min(693.5px, calc(100dvh - 58px));
+      flex: none; min-height: 0; height: var(--stage-h);
+      align-items: stretch; gap: 20px;
+      grid-template-columns: clamp(250px, calc((var(--stage-h) - var(--hint-space)) * var(--ar)), 445px) minmax(360px, 1fr);
     }
     .previewCol {
       position: static; min-height: 0; container-type: size;
@@ -221,8 +233,8 @@
     }
     .cardShell {
       flex: none;
-      width: min(445px, calc((100dvh - 140px) * var(--ar)));
-      width: min(445px, 100cqw, calc((100cqh - 34px) * var(--ar)));
+      width: min(445px, calc((var(--stage-h) - var(--hint-space)) * var(--ar)));
+      width: min(445px, 100cqw, calc((100cqh - var(--hint-space)) * var(--ar)));
     }
     .previewHint { margin-top: 7px; font-size: 13px; }
     .panel {
@@ -252,8 +264,8 @@
     h1 { font-size: 32px; }
     .sub { font-size: 14px; }
     .step { font-size: 13px; padding: 4px 10px; }
-    .layout { gap: 18px; grid-template-columns: clamp(250px, calc((100dvh - 122px) * var(--ar)), 445px) minmax(560px, 1fr); }
-    .cardShell { width: min(445px, calc((100dvh - 122px) * var(--ar))); width: min(445px, 100cqw, calc((100cqh - 30px) * var(--ar))); }
+    .layout { gap: 18px; grid-template-columns: clamp(250px, calc((var(--stage-h) - var(--hint-space)) * var(--ar)), 445px) minmax(560px, 1fr); }
+    .cardShell { width: min(445px, calc((var(--stage-h) - var(--hint-space)) * var(--ar))); width: min(445px, 100cqw, calc((100cqh - var(--hint-space)) * var(--ar))); }
     .panel { padding: 10px 16px; }
     .group { padding: 4px 0; }
     .groupTitle { font-size: 18px; margin-bottom: 4px; }
@@ -310,6 +322,8 @@
   /* 높이가 낮은 전자칠판에서도 한 화면에 들어가게 한 번 더 줄여요 */
   @media (min-width: 821px) and (max-height: 820px) {
     .wrap { padding-top: 6px; padding-bottom: 6px; }
+    /* 낮은 화면: 카드(430.7×646) 높이 646px+안내문(26px)=672px, 헤더·여백 48px */
+    .layout { --stage-h: min(672px, calc(100dvh - 48px)); }
     header { margin-bottom: 4px; }
     h1 { font-size: 29px; }
     .panel { padding: 10px 14px; }
@@ -364,7 +378,7 @@
     body { background: #fff; overflow: visible; }
     .wrap { height: auto; display: block; }
     .panel, header .steps, .previewHint { display: none !important; }
-    .layout { grid-template-columns: 1fr; }
+    .layout { height: auto; grid-template-columns: 1fr; }
     .previewCol { container-type: normal; }
     .cardShell { width: auto; max-width: 470px; }
   }
