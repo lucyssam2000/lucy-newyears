@@ -315,9 +315,11 @@
   }
   /* 큰 화면: 오른쪽 패널 높이가 왼쪽 포토카드와 균형을 이루도록 여유를 둬요 */
   @media (min-width: 821px) and (min-height: 821px) {
-    .panel { padding: 12px 16px 14px; }
-    .group { padding: 8px 0; }
-    .groupTitle { margin-bottom: 7px; }
+    .panel { padding: 12px 16px 8px; }
+    .group { padding: 4px 0; }
+    .groupTitle { margin-bottom: 4px; }
+    .toggleGrid { gap: 8px; }
+    .toggleRow { padding: 4px 12px; }
   }
   /* 높이가 낮은 전자칠판에서도 한 화면에 들어가게 한 번 더 줄여요 */
   @media (min-width: 821px) and (max-height: 820px) {
@@ -490,6 +492,28 @@
           </div>
           <label class="switch" aria-label="살짝 뽀샵 켜기 끄기">
             <input type="checkbox" id="beautyToggle" checked>
+            <span class="track"></span><span class="thumb"></span>
+          </label>
+        </div>
+
+        <div class="toggleRow">
+          <div>
+            <div class="tText">✂️ 배경 지우기</div>
+            <div class="tSub">뒤 배경만 지워요 · 사진은 안전해요!</div>
+          </div>
+          <label class="switch" aria-label="배경 지우기 켜기 끄기">
+            <input type="checkbox" id="bgRemoveToggle">
+            <span class="track"></span><span class="thumb"></span>
+          </label>
+        </div>
+
+        <div class="toggleRow">
+          <div>
+            <div class="tText">🤍 스티커 테두리</div>
+            <div class="tSub">누끼 둘레에 하얀 스티커 선을 둘러요.</div>
+          </div>
+          <label class="switch" aria-label="스티커 테두리 켜기 끄기">
+            <input type="checkbox" id="borderToggle" checked>
             <span class="track"></span><span class="thumb"></span>
           </label>
         </div>
@@ -2212,8 +2236,16 @@
     return s;
   }
 
+  /* 누끼 모드에선 인물 전체가 카드 안에 들어오게(contain), 평소엔 꽉 차게(cover) 맞춰요 */
+  function photoScale(iw, ih) {
+    var fit = cutoutActive()
+      ? Math.min(PHOTO.w / iw, PHOTO.h / ih) * 0.94
+      : Math.max(PHOTO.w / iw, PHOTO.h / ih);
+    return fit * photoZoom;
+  }
+
   function drawPhotoCover(c, img, iw, ih, mirror) {
-    var scale = Math.max(PHOTO.w / iw, PHOTO.h / ih) * photoZoom;
+    var scale = photoScale(iw, ih);
     var dw = iw * scale, dh = ih * scale;
     var dx = PHOTO.x + (PHOTO.w - dw) / 2 + photoOX;
     var dy = PHOTO.y + (PHOTO.h - dh) / 2 + photoOY;
@@ -3010,6 +3042,43 @@
     });
   })();
 
+  /* ---------- ✂️ 배경을 지웠을 때: 깔끔한 스튜디오 배경 ---------- */
+  function drawCutoutBackdrop(c) {
+    var P = theme.ph, ph = PHOTO.h;
+    var g = c.createLinearGradient(0, PHOTO.y, 0, PHOTO.y + ph);
+    g.addColorStop(0, P.c1); g.addColorStop(1, P.c2);
+    c.fillStyle = g; c.fillRect(PHOTO.x, PHOTO.y, PHOTO.w, ph);
+    var rg = c.createRadialGradient(W / 2, PHOTO.y + ph * 0.45, 20, W / 2, PHOTO.y + ph * 0.45, PHOTO.w * 0.6);
+    rg.addColorStop(0, "rgba(255,255,255,.45)");
+    rg.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = rg; c.fillRect(PHOTO.x, PHOTO.y, PHOTO.w, ph);
+    var rnd = seeded(theme.id.length * 733 + 91);
+    for (var i = 0; i < 14; i++) {
+      var bx = PHOTO.x + rnd() * PHOTO.w, by = PHOTO.y + rnd() * ph;
+      var br = 28 + rnd() * 72;
+      c.globalAlpha = 0.14 + rnd() * 0.12;
+      c.fillStyle = theme.palette[i % theme.palette.length];
+      c.beginPath(); c.arc(bx, by, br, 0, Math.PI * 2); c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+
+  /* ---------- ©️ 아주 작고 은은한 서명 ---------- */
+  var WATERMARK = "@lucy_ssam_2000";
+  function drawWatermark(c) {
+    c.save();
+    c.textAlign = "right";
+    c.textBaseline = "alphabetic";
+    c.font = "700 26px 'Noto Sans KR', sans-serif";
+    c.globalAlpha = 0.72;
+    c.shadowColor = "rgba(0,0,0,.45)";
+    c.shadowBlur = 4;
+    c.shadowOffsetY = 1;
+    c.fillStyle = "#ffffff";
+    c.fillText(WATERMARK, W - 34, H - 20);
+    c.restore();
+  }
+
   function drawCard(forSave) {
     var c = ctx;
     /* 1) 종이 바탕 (사진 창 뒤로 비쳐요) */
@@ -3021,13 +3090,14 @@
     c.save();
     rr(c, PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h, PHOTO.r); c.clip();
     if (photoImg) {
+      if (cutoutActive()) drawCutoutBackdrop(c);
       drawPhotoCover(c, photoImg, photoImg.naturalWidth || photoImg.width, photoImg.naturalHeight || photoImg.height, false);
       /* 얼굴 꾸미기는 사진과 같은 자리 계산으로 그려서,
          사진을 끌거나 키워도 얼굴에 붙은 채로 따라가요. */
       if (anyDeco() && photoFaces.length) {
         var iw = photoImg.naturalWidth || photoImg.width;
         var ih = photoImg.naturalHeight || photoImg.height;
-        var pScale = Math.max(PHOTO.w / iw, PHOTO.h / ih) * photoZoom;
+        var pScale = photoScale(iw, ih);
         var pdw = iw * pScale, pdh = ih * pScale;
         var pdx = PHOTO.x + (PHOTO.w - pdw) / 2 + photoOX;
         var pdy = PHOTO.y + (PHOTO.h - pdh) / 2 + photoOY;
@@ -3050,6 +3120,9 @@
 
     /* 4) 이름·새해 문구·날짜 */
     drawTexts(c);
+
+    /* 5) ©️ 아주 작고 은은한 서명 */
+    drawWatermark(c);
   }
 
   function redraw() { drawCard(false); }
@@ -3109,7 +3182,7 @@
     if (dragging.mode === "deco") {
       var iw = photoImg.naturalWidth || photoImg.width;
       var ih = photoImg.naturalHeight || photoImg.height;
-      var pScale = Math.max(PHOTO.w / iw, PHOTO.h / ih) * photoZoom;
+      var pScale = photoScale(iw, ih);
       var dxN = (e.clientX - dragging.x) * scale / (iw * pScale);
       var dyN = (e.clientY - dragging.y) * scale / (ih * pScale);
       photoFaces[0] = dragging.face.map(function (p) {
@@ -3156,12 +3229,250 @@
     c.globalCompositeOperation = "source-over";
     return out;
   }
+  /* ---------- ✂️ AI 배경 지우기 + 🤍 흰 스티커 테두리 ----------
+     MediaPipe ImageSegmenter(selfie_segmenter)를 이 브라우저 안에서만 돌려요.
+     사진은 어디로도 보내지 않고, 필요한 프로그램·모델만 CDN에서 받아요. */
+  var bgRemoveToggle = document.getElementById("bgRemoveToggle");
+  var borderToggle = document.getElementById("borderToggle");
+  var bgRemoveOn = false, borderOn = true;
+  var segInstance = null, segLoading = null;
+  var segChain = Promise.resolve();
+  var cutoutSrc = null, cutoutCanvas = null;       /* 인물만 남긴 투명 배경 캔버스 */
+  var styledSrc = null, styledBorder = null, styledCanvas = null;
+  var cutoutBusy = false, cutoutAgain = false, cutoutSeq = 0;
+  var SEG_MODULE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+  var SEG_WASM = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
+  var SEG_MODEL = "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
+
+  function loadSegmenter() {
+    if (segInstance) return Promise.resolve(segInstance);
+    if (segLoading) return segLoading;
+    segLoading = import(SEG_MODULE).then(function (mod) {
+      return mod.FilesetResolver.forVisionTasks(SEG_WASM).then(function (fileset) {
+        return mod.ImageSegmenter.createFromOptions(fileset, {
+          baseOptions: { modelAssetPath: SEG_MODEL, delegate: "GPU" },
+          runningMode: "IMAGE",
+          outputCategoryMask: false,
+          outputConfidenceMasks: true
+        }).catch(function () {
+          /* 그래픽 가속이 안 되는 기기는 CPU로 다시 */
+          return mod.ImageSegmenter.createFromOptions(fileset, {
+            baseOptions: { modelAssetPath: SEG_MODEL, delegate: "CPU" },
+            runningMode: "IMAGE",
+            outputCategoryMask: false,
+            outputConfidenceMasks: true
+          });
+        });
+      });
+    }).then(function (seg) {
+      segInstance = seg;
+      return seg;
+    }).catch(function (err) {
+      segLoading = null;      /* 다음에 다시 눌러 주면 또 시도해요 */
+      throw err;
+    });
+    return segLoading;
+  }
+
+  function smoothStep(a, b, x) {
+    var t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  }
+
+  /* 인물 확률(0~1) 마스크를 그대로 알파로 바꿔, 배경이 투명한 캔버스를 만들어요 */
+  function buildCutoutFromMask(base, w, h, mask) {
+    var f = mask.getAsFloat32Array();
+    var mw = mask.width, mh = mask.height;
+    if (!f || !mw || !mh) return null;
+    var out = document.createElement("canvas");
+    out.width = w; out.height = h;
+    var oc = out.getContext("2d");
+    oc.drawImage(base, 0, 0, w, h);
+    var img = oc.getImageData(0, 0, w, h);
+    var d = img.data;
+    var fg = 0;
+    if (mw === w && mh === h) {
+      for (var i = 0, p = 3; i < f.length; i++, p += 4) {
+        var v = f[i];
+        if (v > 0.5) fg++;
+        d[p] = Math.round(255 * smoothStep(0.42, 0.82, v));
+      }
+    } else {
+      for (var y = 0; y < h; y++) {
+        var my = Math.min(mh - 1, Math.floor((y + 0.5) * mh / h));
+        for (var x = 0; x < w; x++) {
+          var mx = Math.min(mw - 1, Math.floor((x + 0.5) * mw / w));
+          var vv = f[my * mw + mx];
+          if (vv > 0.5) fg++;
+          d[(y * w + x) * 4 + 3] = Math.round(255 * smoothStep(0.42, 0.82, vv));
+        }
+      }
+    }
+    out.__fgRatio = fg / (w * h);
+    oc.putImageData(img, 0, 0);
+    return out;
+  }
+
+  /* 누끼 딴 인물 둘레에 도톰한 흰 스티커 테두리를 둘러요 */
+  function addStickerBorder(cutout) {
+    var w = cutout.width, h = cutout.height;
+    var out = document.createElement("canvas");
+    out.width = w; out.height = h;
+    var oc = out.getContext("2d");
+    /* 1) 인물 모양 그대로 하얀 실루엣 */
+    var sil = document.createElement("canvas");
+    sil.width = w; sil.height = h;
+    var sc = sil.getContext("2d");
+    sc.drawImage(cutout, 0, 0);
+    sc.globalCompositeOperation = "source-in";
+    sc.fillStyle = "#ffffff";
+    sc.fillRect(0, 0, w, h);
+    /* 2) 실루엣을 사방으로 조금씩 밀어 그려 도톰한 흰 테두리로 불려요 */
+    var R = Math.max(10, Math.round(Math.max(w, h) * 0.016));
+    oc.drawImage(sil, 0, 0);
+    var rings = [{ r: R, n: 24 }, { r: R * 0.68, n: 18 }, { r: R * 0.36, n: 12 }];
+    for (var k = 0; k < rings.length; k++) {
+      for (var i = 0; i < rings[k].n; i++) {
+        var a = i / rings[k].n * Math.PI * 2;
+        oc.drawImage(sil, Math.cos(a) * rings[k].r, Math.sin(a) * rings[k].r);
+      }
+    }
+    /* 3) 그 위에 인물을 그대로 얹어요 */
+    oc.drawImage(cutout, 0, 0);
+    return out;
+  }
+
+  function cutoutActive() {
+    return !!(bgRemoveOn && photoSource && cutoutCanvas && cutoutSrc === photoSource && photoImg === styledCanvas);
+  }
+
+  function applyStyled() {
+    if (!photoSource || !cutoutCanvas || cutoutSrc !== photoSource) return;
+    if (styledSrc === photoSource && styledBorder === borderOn && styledCanvas) {
+      photoImg = styledCanvas; redraw(); return;
+    }
+    styledSrc = photoSource; styledBorder = borderOn;
+    styledCanvas = borderOn ? addStickerBorder(cutoutCanvas) : cutoutCanvas;
+    photoImg = styledCanvas;
+    redraw();
+  }
+
+  /* 사진에서 사람만 찾아 투명 배경 캔버스로 만들어요 */
+  function cutoutFor(base) {
+    var sw = base.naturalWidth || base.width;
+    var sh = base.naturalHeight || base.height;
+    var scale = Math.min(1, 1400 / Math.max(sw, sh));
+    var w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+    var input = base;
+    if (scale < 1) {
+      input = document.createElement("canvas"); input.width = w; input.height = h;
+      input.getContext("2d").drawImage(base, 0, 0, w, h);
+    }
+    return loadSegmenter().then(function (seg) {
+      return new Promise(function (resolve, reject) {
+        segChain = segChain.catch(function () {}).then(function () {
+          return new Promise(function (go) {
+            var settled = false;
+            function finish() { if (!settled) { settled = true; go(); } }
+            var guard = setTimeout(function () {
+              if (settled) return;
+              finish(); reject(new Error("시간 초과"));
+            }, 20000);
+            try {
+              seg.segment(input, function (result) {
+                if (settled) return;
+                clearTimeout(guard);
+                try {
+                  var mask = result && result.confidenceMasks && result.confidenceMasks[0];
+                  var cut = mask ? buildCutoutFromMask(input, w, h, mask) : null;
+                  try { if (result && result.close) result.close(); } catch (e1) {}
+                  finish();
+                  resolve(cut);
+                } catch (e2) { finish(); reject(e2); }
+              });
+            } catch (e3) { clearTimeout(guard); finish(); reject(e3); }
+          });
+        });
+      });
+    });
+  }
+
+  function requestCutout() {
+    if (!bgRemoveOn || !photoSource) return;
+    var src = photoSource;
+    if (cutoutSrc === src && cutoutCanvas) { applyStyled(); return; }
+    if (cutoutBusy) { cutoutAgain = true; return; }
+    cutoutBusy = true;
+    var token = ++cutoutSeq;
+    setCamMsg("✂️ 배경을 지우는 중이에요… 잠깐만요.", false);
+    var base = beautyToggle.checked ? makeBeautified(src) : src;
+    cutoutFor(base).then(function (cut) {
+      cutoutBusy = false;
+      if (photoSource !== src || token !== cutoutSeq) {
+        if (cutoutAgain) { cutoutAgain = false; requestCutout(); }
+        return;
+      }
+      cutoutAgain = false;
+      if (!cut || !cut.__fgRatio || cut.__fgRatio < 0.015) {
+        /* 사람을 못 찾은 사진은 원래 사진 그대로! */
+        photoImg = base; redraw();
+        setCamMsg("사람을 찾지 못했어요. 사람이 크게 보이는 사진으로 다시 찍어 보세요. 지금은 원래 사진 그대로 꾸며 드려요.", false);
+        return;
+      }
+      cutoutSrc = src; cutoutCanvas = cut;
+      styledSrc = null; styledCanvas = null; styledBorder = null;
+      applyStyled();
+      setCamMsg("배경을 지웠어요! 🤍 스티커 테두리로 바꿀 수도 있어요.", false);
+    }).catch(function () {
+      cutoutBusy = false;
+      if (token !== cutoutSeq) {
+        if (cutoutAgain) { cutoutAgain = false; requestCutout(); }
+        return;
+      }
+      /* 도구를 못 불러왔을 때: 원래 사진으로 우아하게 폴백 */
+      bgRemoveOn = false; bgRemoveToggle.checked = false;
+      applyBeauty(); redraw();
+      setCamMsg("배경 지우기 도구를 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요. 지금은 원래 사진 그대로 꾸며 드려요.", true);
+    });
+  }
+
+  bgRemoveToggle.addEventListener("change", function () {
+    bgRemoveOn = bgRemoveToggle.checked;
+    if (!bgRemoveOn) { applyBeauty(); redraw(); return; }
+    if (!segInstance) setCamMsg("✂️ 배경 지우기 도구를 준비하고 있어요…", false);
+    loadSegmenter().then(function () {
+      if (!bgRemoveOn) return;
+      if (photoSource) requestCutout();
+      else setCamMsg("준비됐어요! 사진을 찍거나 올리면 뒤 배경을 지워 드려요.", false);
+    }).catch(function () {
+      bgRemoveOn = false; bgRemoveToggle.checked = false;
+      setCamMsg("배경 지우기 도구를 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요. 지금은 원래 사진 그대로 꾸며 드려요.", true);
+    });
+  });
+  borderToggle.addEventListener("change", function () {
+    borderOn = borderToggle.checked;
+    if (bgRemoveOn && photoSource && cutoutCanvas && cutoutSrc === photoSource) {
+      styledSrc = null; styledCanvas = null;
+      applyStyled();
+    } else redraw();
+  });
+
   function applyBeauty() {
     video.classList.toggle("beauty", beautyToggle.checked);
     if (!photoSource) { photoImg = null; return; }
+    if (bgRemoveOn && cutoutCanvas && cutoutSrc === photoSource) {
+      if (!(styledSrc === photoSource && styledBorder === borderOn && styledCanvas)) {
+        styledSrc = photoSource; styledBorder = borderOn;
+        styledCanvas = borderOn ? addStickerBorder(cutoutCanvas) : cutoutCanvas;
+      }
+      photoImg = styledCanvas;
+      return;
+    }
     photoImg = beautyToggle.checked ? makeBeautified(photoSource) : photoSource;
+    if (bgRemoveOn) requestCutout();
   }
   beautyToggle.addEventListener("change", function () {
+    if (bgRemoveOn && photoSource) { cutoutSrc = null; cutoutCanvas = null; styledSrc = null; styledCanvas = null; }
     applyBeauty();
     redraw();
   });
@@ -3977,6 +4288,7 @@
     if (typeof setDecoMsg === "function") setDecoMsg(DECO_HINT);
     /* 3) 사진·확대 상태 초기화 */
     photoSource = null; photoImg = null; photoFaces = []; photoFacesManual = false;
+    cutoutSrc = null; cutoutCanvas = null; styledSrc = null; styledCanvas = null; styledBorder = null;
     stillDetecting = null;
     photoZoom = 1; photoOX = 0; photoOY = 0;
     zoomRange.value = 100;
